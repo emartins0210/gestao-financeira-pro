@@ -160,3 +160,30 @@
 - [ ] Testar fluxo de autenticação Google
 - [ ] Testar fluxo de autenticação WhatsApp
 - [ ] Adicionar opções de desvinculção de contas sociais
+
+## Relatórios e Exportação - Concluída
+- [x] Criar gerador de relatórios financeiros em PDF
+- [x] Implementar exportação de dados em Excel
+- [x] Criar relatório de vendas de afiliados
+- [x] Criar relatório de comissões
+- [ ] Adicionar opção de download de relatórios na UI
+
+## Testes Unitários - Em Progresso
+- [ ] Testes para autenticação social
+- [ ] Testes para cálculo de comissões
+- [ ] Testes para criptografia AES-256
+- [ ] Testes para geração de relatórios
+- [ ] Testes de integração para afiliados
+
+## Otimização SEO e Metadados
+- [ ] Adicionar meta tags no HTML
+- [ ] Otimizar títulos e descrições
+- [ ] Criar sitemap.xml
+- [ ] Adicionar robots.txt
+- [ ] Otimizar performance e Core Web Vitals
+
+## Publicação Final
+- [ ] Criar checkpoint final
+- [ ] Publicar no Manus Space (gestorpro.manus.space)
+- [ ] Validar acesso e funcionalidades
+- [ ] Criar documentação de uso

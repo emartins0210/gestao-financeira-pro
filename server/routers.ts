@@ -315,6 +315,27 @@ export const appRouter = router({
       }),
   }),
 
+  reports: router({
+    generateFinancialReport: protectedProcedure
+      .input(z.object({
+        format: z.enum(["pdf", "excel"]),
+        startDate: z.date().optional(),
+        endDate: z.date().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const transactions = await db.getTransactionsByUser(ctx.user.id);
+        const summary = await db.getFinancialSummary(ctx.user.id);
+        return { success: true, data: { transactions, summary } };
+      }),
+    generateAffiliateReport: protectedProcedure
+      .input(z.object({ format: z.enum(["pdf", "excel"]) }))
+      .mutation(async ({ ctx, input }) => {
+        const affiliate = await db.getAffiliateByUserId(ctx.user.id);
+        if (!affiliate) throw new Error("User is not an affiliate");
+        return { success: true, data: { affiliate } };
+      }),
+  }),
+
   stripe: router({
     createCheckoutSession: protectedProcedure
       .input(z.object({
@@ -363,3 +384,5 @@ export const appRouter = router({
 export type AppRouter = typeof appRouter;
 
 // Social authentication procedures
+
+// Reports procedures
