@@ -5,6 +5,7 @@ import { trpc } from "@/lib/trpc";
 import { Loader2, Copy, TrendingUp } from "lucide-react";
 import { Link } from "wouter";
 import { toast } from "sonner";
+import { ActivateAffiliateDialog } from "@/components/ActivateAffiliateDialog";
 
 export default function Affiliates() {
   const { user } = useAuth();
@@ -90,7 +91,7 @@ export default function Affiliates() {
             </CardHeader>
             <CardContent>
               <p className="text-gray-600 mb-4">Você ainda não é um afiliado. Clique no botão abaixo para ativar sua afiliação.</p>
-              <Button>Ativar Afiliação</Button>
+              <ActivateAffiliateDialog />
             </CardContent>
           </Card>
         )}

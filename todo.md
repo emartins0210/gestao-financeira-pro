@@ -90,3 +90,63 @@
 - [x] Ranking de afiliados por vendas
 - [x] Estatísticas de comissões de segundo nível
 - [x] Gráficos de performance da equipe
+
+## Funcionalidades Críticas - Formulários e Persistência
+- [x] Criar formulário de transações com validação
+- [x] Implementar criação de transações via tRPC
+- [x] Criar formulário de dívidas com validação
+- [x] Implementar criação de dívidas via tRPC
+- [x] Criar formulário de veículos com validação
+- [x] Implementar criação de veículos via tRPC
+- [x] Criar formulário de ativação de afiliação
+- [x] Implementar ativação de afiliação via tRPC
+- [x] Criar formulário de inscrição de Gestor Regional
+- [x] Implementar inscrição de Gestor Regional via tRPC
+
+## Sistema de Notificações
+- [x] Implementar toasts para ações bem-sucedidas
+- [x] Implementar alertas para erros
+- [ ] Adicionar notificações de comissões creditadas
+- [ ] Adicionar notificações de novas vendas
+- [ ] Adicionar notificações de atividades da equipe
+- [ ] Criar centro de notificações
+
+## Relatórios e Exportação
+- [ ] Criar gerador de relatórios financeiros em PDF
+- [ ] Implementar exportação de dados em Excel
+- [ ] Criar relatório de vendas de afiliados
+- [ ] Criar relatório de comissões
+- [ ] Adicionar opção de download de relatórios
+
+## Integração de Pagamento
+- [ ] Configurar Stripe no projeto
+- [ ] Implementar sistema de saques de comissões
+- [ ] Criar dashboard de transações financeiras
+- [ ] Implementar validação de conta bancária
+- [ ] Adicionar histórico de saques
+
+## Autenticação Social
+- [ ] Integrar login com Google
+- [ ] Integrar login com WhatsApp
+- [ ] Adicionar opções de login na página inicial
+- [ ] Sincronizar dados de perfil
+
+## Testes
+- [ ] Testes unitários para formulários
+- [ ] Testes de integração para tRPC
+- [ ] Testes de cálculo de comissões
+- [ ] Testes de persistência de dados
+- [ ] Testes de autenticação
+
+## SEO e Metadados
+- [ ] Adicionar meta tags nas páginas
+- [ ] Criar sitemap.xml
+- [ ] Adicionar robots.txt
+- [ ] Otimizar títulos e descrições
+- [ ] Adicionar schema.org markup
+
+## Publicação
+- [ ] Criar checkpoint final
+- [ ] Publicar no Manus Space
+- [ ] Validar acesso e funcionalidades
+- [ ] Criar documentação de uso

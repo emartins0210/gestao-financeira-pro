@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "wouter";
 import { Users, TrendingUp, DollarSign, Globe, Award, Zap } from "lucide-react";
+import { RegisterMasterAffiliateDialog } from "@/components/RegisterMasterAffiliateDialog";
 
 export default function RegionalExpansion() {
   return (
@@ -182,9 +183,7 @@ export default function RegionalExpansion() {
           <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
             Inscreva-se agora como Gestor Regional e comece a ganhar comissões de segundo nível
           </p>
-          <Button size="lg" className="bg-white text-green-600 hover:bg-gray-100 font-semibold">
-            Inscrever-se Agora
-          </Button>
+          <RegisterMasterAffiliateDialog />
         </div>
       </div>
     </div>

@@ -7,6 +7,7 @@ import { Link } from "wouter";
 import { useEffect, useRef } from "react";
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend } from "chart.js";
 import { Line, Bar, Doughnut } from "react-chartjs-2";
+import { AddTransactionDialog } from "@/components/AddTransactionDialog";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
@@ -107,6 +108,11 @@ export default function Financial() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Add Transaction Button */}
+        <div className="mb-8">
+          <AddTransactionDialog />
+        </div>
 
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
