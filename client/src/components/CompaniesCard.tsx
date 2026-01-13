@@ -35,7 +35,7 @@ export function CompaniesCard() {
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="mb-4 p-4 bg-gray-50 rounded">
+        <form onSubmit={handleSubmit} className="mb-4 p-4 bg-green-50 rounded">
           <input
             type="text"
             placeholder="Nome da Empresa"
@@ -73,7 +73,7 @@ export function CompaniesCard() {
           <button
             type="button"
             onClick={() => setShowForm(false)}
-            className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600"
+            className="bg-green-500 text-white px-4 py-2 rounded hover:bg-gray-600"
           >
             Cancelar
           </button>

@@ -26,6 +26,7 @@ import CommercialAnalysisDashboard from "@/components/CommercialAnalysisDashboar
 import AdvancedAnalyticsDashboard from "@/components/AdvancedAnalyticsDashboard";
 import { CostCentersCard } from "@/components/CostCentersCard";
 import { ManualBankAccounts } from "@/components/ManualBankAccounts";
+import { BankStatementUpload } from "@/components/BankStatementUpload";
 import { MobileLayout } from "@/components/MobileLayout";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
@@ -254,6 +255,12 @@ export default function Financial() {
           <div className="mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Gestão Manual de Contas</h2>
             <ManualBankAccounts />
+          </div>
+
+          {/* Upload de Extratos Bancários */}
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">Upload de Extratos e Boletos</h2>
+            <BankStatementUpload />
           </div>
 
           <div className="mb-8">

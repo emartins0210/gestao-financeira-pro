@@ -90,35 +90,37 @@ export function SpendingLimitsCard() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "exceeded":
-        return "bg-red-100 border-red-300";
+        return "bg-red-50 border-red-300";
       case "warning":
-        return "bg-yellow-100 border-yellow-300";
+        return "bg-yellow-50 border-yellow-300";
       default:
-        return "bg-green-100 border-green-300";
+        return "bg-green-50 border-green-300";
     }
   };
 
   const getProgressColor = (percentage: number) => {
-    if (percentage >= 100) return "bg-red-500";
+    if (percentage >= 100) return "bg-red-600";
     if (percentage >= 80) return "bg-yellow-500";
-    return "bg-green-500";
+    return "bg-green-600";
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-green-600">
+    <div className="bg-white rounded-lg shadow-lg p-6 border-l-4 border-green-600 hover:shadow-xl transition-shadow">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-green-600" />
+          <h3 className="text-lg font-bold text-green-900 flex items-center gap-2">
+            <div className="p-2 bg-green-100 rounded-lg">
+              <TrendingUp className="w-5 h-5 text-green-600" />
+            </div>
             Metas de Gasto
           </h3>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-gray-600 mt-1">
             Controle seus gastos por categoria
           </p>
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition"
+          className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-all duration-200 shadow-md hover:shadow-lg"
         >
           <Plus className="w-4 h-4" />
           Nova Meta
@@ -128,21 +130,21 @@ export function SpendingLimitsCard() {
       {/* Estatísticas Gerais */}
       {stats && (
         <div className="grid grid-cols-3 gap-4 mb-6">
-          <div className="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-lg">
-            <p className="text-xs text-gray-600 font-semibold">Orçamento Total</p>
-            <p className="text-2xl font-bold text-green-700">
+          <div className="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-lg border border-green-200">
+            <p className="text-xs text-green-700 font-semibold">Orçamento Total</p>
+            <p className="text-2xl font-bold text-green-900">
               R$ {stats.totalBudget.toFixed(2)}
             </p>
           </div>
-          <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-lg">
-            <p className="text-xs text-gray-600 font-semibold">Gasto Atual</p>
-            <p className="text-2xl font-bold text-blue-700">
+          <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-lg border border-blue-200">
+            <p className="text-xs text-blue-700 font-semibold">Gasto Atual</p>
+            <p className="text-2xl font-bold text-blue-900">
               R$ {stats.totalSpent.toFixed(2)}
             </p>
           </div>
-          <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-4 rounded-lg">
-            <p className="text-xs text-gray-600 font-semibold">Disponível</p>
-            <p className="text-2xl font-bold text-purple-700">
+          <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 p-4 rounded-lg border border-yellow-200">
+            <p className="text-xs text-yellow-700 font-semibold">Disponível</p>
+            <p className="text-2xl font-bold text-yellow-900">
               R$ {stats.remainingBudget.toFixed(2)}
             </p>
           </div>
@@ -156,10 +158,10 @@ export function SpendingLimitsCard() {
             <span className="text-sm font-semibold text-gray-700">
               Progresso Geral
             </span>
-            <span className={`text-sm font-bold ${
-              stats.percentageUsed >= 100 ? "text-red-600" :
-              stats.percentageUsed >= 80 ? "text-yellow-600" :
-              "text-green-600"
+            <span className={`text-sm font-bold px-2 py-1 rounded ${
+              stats.percentageUsed >= 100 ? "bg-red-100 text-red-700" :
+              stats.percentageUsed >= 80 ? "bg-yellow-100 text-yellow-700" :
+              "bg-green-100 text-green-700"
             }`}>
               {stats.percentageUsed}%
             </span>
@@ -175,16 +177,16 @@ export function SpendingLimitsCard() {
 
       {/* Formulário de Nova Meta */}
       {showForm && (
-        <form onSubmit={handleCreateGoal} className="bg-gray-50 p-4 rounded-lg mb-6 border border-gray-200">
+        <form onSubmit={handleCreateGoal} className="bg-green-50 p-4 rounded-lg mb-6 border border-green-200">
           <div className="grid grid-cols-3 gap-4 mb-4">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label className="block text-sm font-semibold text-green-900 mb-2">
                 Categoria
               </label>
               <select
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full px-3 py-2 border border-green-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 bg-white"
               >
                 <option value="">Selecione uma categoria</option>
                 {DEFAULT_CATEGORIES.map((cat) => (
@@ -195,7 +197,7 @@ export function SpendingLimitsCard() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label className="block text-sm font-semibold text-green-900 mb-2">
                 Limite Mensal (R$)
               </label>
               <input
@@ -203,12 +205,12 @@ export function SpendingLimitsCard() {
                 step="0.01"
                 value={formData.monthlyLimit}
                 onChange={(e) => setFormData({ ...formData, monthlyLimit: e.target.value })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full px-3 py-2 border border-green-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                 placeholder="0.00"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label className="block text-sm font-semibold text-green-900 mb-2">
                 Alerta em (%)
               </label>
               <input
@@ -217,7 +219,7 @@ export function SpendingLimitsCard() {
                 max="100"
                 value={formData.alertThreshold}
                 onChange={(e) => setFormData({ ...formData, alertThreshold: parseInt(e.target.value) })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full px-3 py-2 border border-green-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
               />
             </div>
           </div>
@@ -225,7 +227,7 @@ export function SpendingLimitsCard() {
             <button
               type="submit"
               disabled={createGoal.isPending}
-              className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition disabled:opacity-50"
+              className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white px-4 py-2 rounded-lg transition disabled:opacity-50"
             >
               {createGoal.isPending ? "Criando..." : "Criar Meta"}
             </button>
@@ -252,7 +254,7 @@ export function SpendingLimitsCard() {
           goals.map((goal) => (
             <div
               key={goal.id}
-              className={`p-4 rounded-lg border-l-4 transition ${getStatusColor(goal.status)}`}
+              className={`p-4 rounded-lg border-l-4 transition ${getStatusColor(goal.status)} hover:shadow-md`}
             >
               <div className="flex justify-between items-start mb-2">
                 <div>
@@ -262,9 +264,9 @@ export function SpendingLimitsCard() {
                   </p>
                 </div>
                 <span className={`text-sm font-bold px-2 py-1 rounded ${
-                  goal.status === "exceeded" ? "bg-red-200 text-red-800" :
-                  goal.status === "warning" ? "bg-yellow-200 text-yellow-800" :
-                  "bg-green-200 text-green-800"
+                  goal.status === "exceeded" ? "bg-red-100 text-red-700" :
+                  goal.status === "warning" ? "bg-yellow-100 text-yellow-700" :
+                  "bg-green-100 text-green-700"
                 }`}>
                   {goal.percentageUsed}%
                 </span>

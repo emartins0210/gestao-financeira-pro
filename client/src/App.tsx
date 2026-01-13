@@ -22,6 +22,7 @@ const PlanSelection = lazy(() => import("./pages/PlanSelection"));
 const Register = lazy(() => import("./pages/Register"));
 const LearningCenter = lazy(() => import("./pages/LearningCenter"));
 const AdvancedAnalytics = lazy(() => import("./pages/AdvancedAnalytics"));
+const BankStatementAnalysis = lazy(() => import("./pages/BankStatementAnalysis"));
 
 function LoadingFallback() {
   return (
@@ -94,6 +95,11 @@ function Router() {
       <Route path={"/analytics"}>
         <Suspense fallback={<LoadingFallback />}>
           <AdvancedAnalytics />
+        </Suspense>
+      </Route>
+      <Route path={"/bank-statement-analysis"}>
+        <Suspense fallback={<LoadingFallback />}>
+          <BankStatementAnalysis />
         </Suspense>
       </Route>
       <Route path={"/404"} component={NotFound} />

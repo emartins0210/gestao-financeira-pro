@@ -42,7 +42,7 @@ export function CommissionsCard() {
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="mb-4 p-4 bg-gray-50 rounded">
+        <form onSubmit={handleSubmit} className="mb-4 p-4 bg-green-50 rounded">
           <div className="grid grid-cols-3 gap-4">
             <input
               type="number"
@@ -85,7 +85,7 @@ export function CommissionsCard() {
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600"
+              className="bg-green-500 text-white px-4 py-2 rounded hover:bg-gray-600"
             >
               Cancelar
             </button>
@@ -136,7 +136,7 @@ export function CommissionsCard() {
           </thead>
           <tbody>
             {commissions?.map((commission) => (
-              <tr key={commission.id} className="border-b hover:bg-gray-50">
+              <tr key={commission.id} className="border-b hover:bg-green-50">
                 <td className="px-4 py-2">{commission.id}</td>
                 <td className="px-4 py-2">{commission.orderId}</td>
                 <td className="px-4 py-2">{commission.vendorId}</td>

@@ -43,7 +43,7 @@ export function CostCentersCard() {
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="mb-6 p-4 bg-gray-50 rounded">
+        <form onSubmit={handleSubmit} className="mb-6 p-4 bg-green-50 rounded">
           <div className="grid grid-cols-2 gap-4 mb-4">
             <input
               type="text"
@@ -173,7 +173,7 @@ export function CostCentersCard() {
           </thead>
           <tbody>
             {costCenters.map((center) => (
-              <tr key={center.id} className="border-b hover:bg-gray-50">
+              <tr key={center.id} className="border-b hover:bg-green-50">
                 <td className="px-4 py-2">{center.name}</td>
                 <td className="px-4 py-2">{center.department}</td>
                 <td className="px-4 py-2 text-right">
