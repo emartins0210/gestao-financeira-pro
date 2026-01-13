@@ -167,7 +167,7 @@ export const plansRouter = router({
 
       const session = await stripe.checkout.sessions.create({
         customer_email: ctx.user.email,
-        payment_method_types: ["card"],
+        payment_method_types: ["card"] as any,
         line_items: [
           {
             price_data: {

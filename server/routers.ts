@@ -2,7 +2,7 @@ import { z } from "zod";
 import { router, publicProcedure, protectedProcedure } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { db } from "./db";
-import { transactions, debts, vehicles, affiliates, masterAffiliates, users } from "@/drizzle/schema";
+import { transactions, debts, vehicles, affiliates, masterAffiliates, users } from "../drizzle/schema";
 import { eq, and, gte, lte } from "drizzle-orm";
 import { invokeLLM } from "./_core/llm";
 import { storagePut } from "./storage";
