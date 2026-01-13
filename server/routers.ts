@@ -13,6 +13,11 @@ import { investmentRouter } from "./investment-router";
 import { creditCardsRouter } from "./credit-cards-router";
 import { bankAccountsRouter } from "./bank-accounts-router";
 import { financialCalendarRouter } from "./financial-calendar-router";
+import { companiesRouter } from "./companies-router";
+import { clientsRouter } from "./clients-router";
+import { suppliersRouter } from "./suppliers-router";
+import { accountsPayableRouter } from "./accounts-payable-router";
+import { accountsReceivableRouter } from "./accounts-receivable-router";
 import { COOKIE_NAME } from "../shared/const";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
@@ -442,6 +447,11 @@ export const appRouter = router({
   creditCards: creditCardsRouter,
   bankAccounts: bankAccountsRouter,
   financialCalendar: financialCalendarRouter,
+  companies: companiesRouter,
+  clients: clientsRouter,
+  suppliers: suppliersRouter,
+  accountsPayable: accountsPayableRouter,
+  accountsReceivable: accountsReceivableRouter,
 });
 
 export type AppRouter = typeof appRouter;

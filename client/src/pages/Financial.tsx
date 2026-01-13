@@ -13,6 +13,11 @@ import { CompoundInterestCalculator } from "@/components/CompoundInterestCalcula
 import { CreditCardsCard } from "@/components/CreditCardsCard";
 import { BankAccountsCard } from "@/components/BankAccountsCard";
 import { FinancialCalendarCard } from "@/components/FinancialCalendarCard";
+import { CompaniesCard } from "@/components/CompaniesCard";
+import { ClientsCard } from "@/components/ClientsCard";
+import { SuppliersCard } from "@/components/SuppliersCard";
+import { AccountsPayableCard } from "@/components/AccountsPayableCard";
+import { AccountsReceivableCard } from "@/components/AccountsReceivableCard";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
 export default function Financial() {
@@ -237,6 +242,32 @@ export default function Financial() {
         <div className="mb-8">
           <FinancialCalendarCard />
         </div>
+
+        {/* Fase 5 - PME Components */}
+        {userType === "pme" && (
+          <>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4 mt-8">Módulo PME</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              <div className="mb-8">
+                <CompaniesCard />
+              </div>
+              <div className="mb-8">
+                <ClientsCard />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              <div className="mb-8">
+                <SuppliersCard />
+              </div>
+              <div className="mb-8">
+                <AccountsPayableCard />
+              </div>
+            </div>
+            <div className="mb-8">
+              <AccountsReceivableCard />
+            </div>
+          </>
+        )}
 
         {/* Transactions */}
         <Card>

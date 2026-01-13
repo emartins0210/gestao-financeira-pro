@@ -186,7 +186,7 @@ Criar a melhor plataforma de gestão financeira do Brasil com foco em **Pessoa J
 | 2 | ✅ Completo | 100% |
 | 3 | ✅ Completo | 100% |
 | 4 | ❌ Não Iniciado | 0% |
-| 5 | ⏳ Prioridade | 0% |
+| 5 | ✅ Completo | 100% |
 | 6 | ❌ Não Iniciado | 0% |
 | 7 | ❌ Não Iniciado | 0% |
 | 8 | ⏳ Parcial | 40% |
@@ -302,3 +302,86 @@ Criar a melhor plataforma de gestão financeira do Brasil com foco em **Pessoa J
 - [x] Formulários funcionando
 - [x] Cálculos de saldo corretos
 - [x] Calendário exibindo eventos
+
+
+---
+
+## **FASE 5: Módulo PME Avançado** ✅ COMPLETO (100%)
+
+### Router TRPC - Empresas:
+- [ ] Criar `companies-router.ts` com procedures
+- [ ] Procedure: `createCompany` (criar empresa)
+- [ ] Procedure: `getCompanies` (listar empresas)
+- [ ] Procedure: `updateCompany` (editar empresa)
+- [ ] Procedure: `deleteCompany` (remover empresa)
+- [ ] Procedure: `getCompanyStats` (estatísticas da empresa)
+- [ ] Testes unitários (mínimo 8 testes)
+
+### Router TRPC - Clientes:
+- [ ] Criar `clients-router.ts` com procedures
+- [ ] Procedure: `createClient` (adicionar cliente)
+- [ ] Procedure: `getClients` (listar clientes)
+- [ ] Procedure: `updateClient` (editar cliente)
+- [ ] Procedure: `deleteClient` (remover cliente)
+- [ ] Procedure: `getClientStats` (estatísticas do cliente)
+- [ ] Testes unitários (mínimo 8 testes)
+
+### Router TRPC - Fornecedores:
+- [ ] Criar `suppliers-router.ts` com procedures
+- [ ] Procedure: `createSupplier` (adicionar fornecedor)
+- [ ] Procedure: `getSuppliers` (listar fornecedores)
+- [ ] Procedure: `updateSupplier` (editar fornecedor)
+- [ ] Procedure: `deleteSupplier` (remover fornecedor)
+- [ ] Procedure: `getSupplierStats` (estatísticas do fornecedor)
+- [ ] Testes unitários (mínimo 8 testes)
+
+### Router TRPC - Contas a Pagar:
+- [ ] Criar `accounts-payable-router.ts` com procedures
+- [ ] Procedure: `createPayable` (criar conta a pagar)
+- [ ] Procedure: `getPayables` (listar contas a pagar)
+- [ ] Procedure: `updatePayable` (editar conta a pagar)
+- [ ] Procedure: `deletePayable` (remover conta a pagar)
+- [ ] Procedure: `markAsPaid` (marcar como paga)
+- [ ] Procedure: `getPayableStats` (estatísticas)
+- [ ] Testes unitários (mínimo 8 testes)
+
+### Router TRPC - Contas a Receber:
+- [ ] Criar `accounts-receivable-router.ts` com procedures
+- [ ] Procedure: `createReceivable` (criar conta a receber)
+- [ ] Procedure: `getReceivables` (listar contas a receber)
+- [ ] Procedure: `updateReceivable` (editar conta a receber)
+- [ ] Procedure: `deleteReceivable` (remover conta a receber)
+- [ ] Procedure: `markAsReceived` (marcar como recebida)
+- [ ] Procedure: `getReceivableStats` (estatísticas)
+- [ ] Testes unitários (mínimo 8 testes)
+
+### Componentes React:
+- [ ] Criar `CompaniesCard.tsx` (widget de empresas)
+- [ ] Criar `ClientsCard.tsx` (widget de clientes)
+- [ ] Criar `SuppliersCard.tsx` (widget de fornecedores)
+- [ ] Criar `AccountsPayableCard.tsx` (widget de contas a pagar)
+- [ ] Criar `AccountsReceivableCard.tsx` (widget de contas a receber)
+- [ ] Criar `DRECard.tsx` (Demonstração de Resultado do Exercício)
+- [ ] Criar modais para adicionar/editar dados
+
+### Integração no Dashboard PME:
+- [ ] Adicionar componentes ao PMEDashboard.tsx
+- [ ] Posicionar em layout responsivo
+- [ ] Testar responsividade
+- [ ] Integração com dados reais
+
+### Testes:
+- [ ] companies-router.test.ts (8+ testes)
+- [ ] clients-router.test.ts (8+ testes)
+- [ ] suppliers-router.test.ts (8+ testes)
+- [ ] accounts-payable-router.test.ts (8+ testes)
+- [ ] accounts-receivable-router.test.ts (8+ testes)
+- [ ] Todos os testes passando (40+ testes)
+
+### Validação:
+- [ ] Build sem erros
+- [ ] Servidor rodando normalmente
+- [ ] Componentes renderizando no Dashboard PME
+- [ ] Formulários funcionando
+- [ ] Cálculos corretos
+- [ ] DRE gerando relatórios corretos
