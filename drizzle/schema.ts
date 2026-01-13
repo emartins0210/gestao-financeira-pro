@@ -199,3 +199,156 @@ export const coupons = mysqlTable("coupons", {
 
 export type Coupon = typeof coupons.$inferSelect;
 export type InsertCoupon = typeof coupons.$inferInsert;
+
+
+/**
+ * Metas financeiras dos usuários
+ */
+export const financialGoals = mysqlTable("financialGoals", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  name: varchar("name", { length: 100 }).notNull(),
+  description: text("description"),
+  type: mysqlEnum("type", ["savings", "debt_reduction", "income_increase", "expense_reduction", "investment"]).notNull(),
+  targetAmount: decimal("targetAmount", { precision: 12, scale: 2 }).notNull(),
+  currentAmount: decimal("currentAmount", { precision: 12, scale: 2 }).default("0").notNull(),
+  category: varchar("category", { length: 100 }), // Categoria relacionada
+  startDate: timestamp("startDate").notNull(),
+  targetDate: timestamp("targetDate").notNull(),
+  priority: mysqlEnum("priority", ["low", "medium", "high"]).default("medium").notNull(),
+  status: mysqlEnum("status", ["active", "completed", "abandoned"]).default("active").notNull(),
+  notifyOnMilestone: boolean("notifyOnMilestone").default(true),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type FinancialGoal = typeof financialGoals.$inferSelect;
+export type InsertFinancialGoal = typeof financialGoals.$inferInsert;
+
+/**
+ * Progresso das metas (histórico de atualizações)
+ */
+export const goalProgress = mysqlTable("goalProgress", {
+  id: int("id").autoincrement().primaryKey(),
+  goalId: int("goalId").notNull(),
+  userId: int("userId").notNull(),
+  previousAmount: decimal("previousAmount", { precision: 12, scale: 2 }).notNull(),
+  newAmount: decimal("newAmount", { precision: 12, scale: 2 }).notNull(),
+  changeAmount: decimal("changeAmount", { precision: 12, scale: 2 }).notNull(),
+  note: text("note"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type GoalProgress = typeof goalProgress.$inferSelect;
+export type InsertGoalProgress = typeof goalProgress.$inferInsert;
+
+
+/**
+ * Metas de gasto por categoria (com limite mensal)
+ */
+export const spendingGoals = mysqlTable("spendingGoals", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  category: varchar("category", { length: 100 }).notNull(),
+  monthlyLimit: decimal("monthlyLimit", { precision: 12, scale: 2 }).notNull(),
+  currentMonth: int("currentMonth").notNull(), // Mês (1-12)
+  currentYear: int("currentYear").notNull(), // Ano
+  currentSpent: decimal("currentSpent", { precision: 12, scale: 2 }).default("0").notNull(),
+  alertThreshold: int("alertThreshold").default(80).notNull(), // Percentual para alerta (80%, 90%)
+  lastAlertSent: timestamp("lastAlertSent"),
+  status: mysqlEnum("status", ["active", "paused", "inactive"]).default("active").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SpendingGoal = typeof spendingGoals.$inferSelect;
+export type InsertSpendingGoal = typeof spendingGoals.$inferInsert;
+
+/**
+ * Histórico de alertas de gasto
+ */
+export const spendingAlerts = mysqlTable("spendingAlerts", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  goalId: int("goalId").notNull(),
+  category: varchar("category", { length: 100 }).notNull(),
+  percentageReached: int("percentageReached").notNull(),
+  currentSpent: decimal("currentSpent", { precision: 12, scale: 2 }).notNull(),
+  monthlyLimit: decimal("monthlyLimit", { precision: 12, scale: 2 }).notNull(),
+  alertType: mysqlEnum("alertType", ["warning", "critical"]).notNull(),
+  sentVia: mysqlEnum("sentVia", ["email", "whatsapp", "both"]).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type SpendingAlert = typeof spendingAlerts.$inferSelect;
+export type InsertSpendingAlert = typeof spendingAlerts.$inferInsert;
+
+
+// ============ SUBSCRIPTION PLANS ============
+
+export const subscriptionPlans = mysqlTable("subscriptionPlans", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 100 }).notNull(), // "PF", "PME", "PF+PME"
+  description: text("description"),
+  monthlyPrice: decimal("monthlyPrice", { precision: 10, scale: 2 }).notNull(),
+  yearlyPrice: decimal("yearlyPrice", { precision: 10, scale: 2 }),
+  features: text("features"), // JSON string de features
+  maxTransactions: int("maxTransactions"), // -1 = unlimited
+  maxUsers: int("maxUsers"), // -1 = unlimited
+  supportLevel: mysqlEnum("supportLevel", ["basic", "standard", "premium"]).default("basic").notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const userSubscriptions = mysqlTable("userSubscriptions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  planId: int("planId").notNull(),
+  stripeSubscriptionId: varchar("stripeSubscriptionId", { length: 255 }),
+  status: mysqlEnum("status", ["active", "canceled", "past_due", "unpaid"]).default("active").notNull(),
+  currentPeriodStart: timestamp("currentPeriodStart"),
+  currentPeriodEnd: timestamp("currentPeriodEnd"),
+  cancelAtPeriodEnd: boolean("cancelAtPeriodEnd").default(false).notNull(),
+  canceledAt: timestamp("canceledAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const billingHistory = mysqlTable("billingHistory", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  subscriptionId: int("subscriptionId"),
+  planId: int("planId"),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 3 }).default("BRL").notNull(),
+  status: mysqlEnum("status", ["pending", "paid", "failed", "refunded"]).default("pending").notNull(),
+  invoiceId: varchar("invoiceId", { length: 255 }),
+  stripeInvoiceId: varchar("stripeInvoiceId", { length: 255 }),
+  billingDate: timestamp("billingDate"),
+  dueDate: timestamp("dueDate"),
+  paidDate: timestamp("paidDate"),
+  description: text("description"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const planFeatures = mysqlTable("planFeatures", {
+  id: int("id").autoincrement().primaryKey(),
+  planId: int("planId").notNull(),
+  featureName: varchar("featureName", { length: 100 }).notNull(),
+  featureDescription: text("featureDescription"),
+  isIncluded: boolean("isIncluded").default(true).notNull(),
+  limit: int("limit"), // -1 = unlimited
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+// Types
+export type SubscriptionPlan = typeof subscriptionPlans.$inferSelect;
+export type InsertSubscriptionPlan = typeof subscriptionPlans.$inferInsert;
+export type UserSubscription = typeof userSubscriptions.$inferSelect;
+export type InsertUserSubscription = typeof userSubscriptions.$inferInsert;
+export type BillingHistory = typeof billingHistory.$inferSelect;
+export type InsertBillingHistory = typeof billingHistory.$inferInsert;
+export type PlanFeature = typeof planFeatures.$inferSelect;
+export type InsertPlanFeature = typeof planFeatures.$inferInsert;

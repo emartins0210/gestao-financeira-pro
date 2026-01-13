@@ -2,7 +2,9 @@ import { eq, and, gte, lte, desc, sum } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { 
   InsertUser, users, transactions, debts, vehicles, vehicleMaintenance,
-  affiliates, masterAffiliates, affiliateClicks, affiliateSales, coupons
+  affiliates, masterAffiliates, affiliateClicks, affiliateSales, coupons,
+  subscriptionPlans, userSubscriptions, billingHistory, planFeatures,
+  financialGoals, goalProgress, spendingGoals, spendingAlerts
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 import { encryptData, decryptData } from "./crypto";
@@ -384,4 +386,104 @@ export async function getCouponsByAffiliateId(affiliateId: number) {
   return db.select().from(coupons)
     .where(eq(coupons.affiliateId, affiliateId))
     .orderBy(desc(coupons.createdAt));
+}
+
+
+// Export getDb como db para compatibilidade
+export { getDb as db };
+
+
+// ============ SUBSCRIPTION PLANS ============
+
+export async function getSubscriptionPlans() {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(subscriptionPlans)
+    .where(eq(subscriptionPlans.isActive, true))
+    .orderBy(subscriptionPlans.monthlyPrice);
+}
+
+export async function getSubscriptionPlanById(planId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(subscriptionPlans)
+    .where(eq(subscriptionPlans.id, planId))
+    .limit(1);
+}
+
+export async function getPlanFeatures(planId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(planFeatures)
+    .where(eq(planFeatures.planId, planId));
+}
+
+// ============ USER SUBSCRIPTIONS ============
+
+export async function getUserSubscription(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(userSubscriptions)
+    .where(and(
+      eq(userSubscriptions.userId, userId),
+      eq(userSubscriptions.status, "active")
+    ))
+    .limit(1);
+}
+
+export async function createUserSubscription(data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.insert(userSubscriptions).values({
+    userId: data.userId,
+    planId: data.planId,
+    stripeSubscriptionId: data.stripeSubscriptionId,
+    status: "active",
+    currentPeriodStart: new Date(),
+    currentPeriodEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 dias
+  });
+}
+
+export async function updateUserSubscription(subscriptionId: number, data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.update(userSubscriptions)
+    .set(data)
+    .where(eq(userSubscriptions.id, subscriptionId));
+}
+
+// ============ BILLING HISTORY ============
+
+export async function createBillingRecord(data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.insert(billingHistory).values({
+    userId: data.userId,
+    subscriptionId: data.subscriptionId,
+    planId: data.planId,
+    amount: data.amount,
+    currency: data.currency || "BRL",
+    status: data.status || "pending",
+    invoiceId: data.invoiceId,
+    stripeInvoiceId: data.stripeInvoiceId,
+    billingDate: new Date(),
+    dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 dias
+    description: data.description,
+  });
+}
+
+export async function getBillingHistory(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(billingHistory)
+    .where(eq(billingHistory.userId, userId))
+    .orderBy(desc(billingHistory.createdAt));
 }

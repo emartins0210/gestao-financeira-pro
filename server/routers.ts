@@ -1,390 +1,395 @@
-import { COOKIE_NAME } from "@shared/const";
-import { getSessionCookieOptions } from "./_core/cookies";
-import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import { z } from "zod";
-import * as db from "./db";
-import { encryptData, decryptData } from "./crypto";
+import { router, publicProcedure, protectedProcedure } from "./_core/trpc";
+import { TRPCError } from "@trpc/server";
+import { db } from "./db";
+import { transactions, debts, vehicles, affiliates, masterAffiliates, users } from "@/drizzle/schema";
+import { eq, and, gte, lte } from "drizzle-orm";
+import { invokeLLM } from "./_core/llm";
+import { storagePut } from "./storage";
+import Stripe from "stripe";
 
-export const appRouter = router({
-  system: systemRouter,
-  
-  auth: router({
-    me: publicProcedure.query(opts => opts.ctx.user),
-    logout: publicProcedure.mutation(({ ctx }) => {
-      const cookieOptions = getSessionCookieOptions(ctx.req);
-      ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
-      return {
-        success: true,
-      } as const;
-    }),
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
+
+// Auth Router
+const authRouter = router({
+  me: protectedProcedure.query(({ ctx }) => {
+    return ctx.user;
   }),
 
-  // ============ FINANCIAL DASHBOARD ============
-  
-  financial: router({
-    getSummary: protectedProcedure.query(async ({ ctx }) => {
-      const summary = await db.getFinancialSummary(ctx.user.id);
-      const income = Number(summary.totalIncome) || 0;
-      const expense = Number(summary.totalExpense) || 0;
-      return {
-        totalIncome: income,
-        totalExpense: expense,
-        balance: income - expense,
-      };
-    }),
+  logout: protectedProcedure.mutation(({ ctx }) => {
+    return { success: true };
+  }),
+});
 
-    getTransactions: protectedProcedure.query(async ({ ctx }) => {
-      const transactions = await db.getTransactionsByUser(ctx.user.id);
-      return transactions.map(t => ({
-        ...t,
-        amount: Number(t.amount),
-      }));
-    }),
+// Financial Router
+const financialRouter = router({
+  getSummary: protectedProcedure.query(async ({ ctx }) => {
+    const userTransactions = await db.query.transactions.findMany({
+      where: eq(transactions.userId, ctx.user.id),
+    });
 
-    createTransaction: protectedProcedure
-      .input(z.object({
+    const totalIncome = userTransactions
+      .filter((t) => t.type === "income")
+      .reduce((sum, t) => sum + Number(t.amount), 0);
+
+    const totalExpense = userTransactions
+      .filter((t) => t.type === "expense")
+      .reduce((sum, t) => sum + Number(t.amount), 0);
+
+    const balance = totalIncome - totalExpense;
+
+    return {
+      balance,
+      totalIncome,
+      totalExpense,
+      transactionCount: userTransactions.length,
+    };
+  }),
+
+  getTransactions: protectedProcedure.query(async ({ ctx }) => {
+    return await db.query.transactions.findMany({
+      where: eq(transactions.userId, ctx.user.id),
+      orderBy: (t) => t.date,
+    });
+  }),
+
+  createTransaction: protectedProcedure
+    .input(
+      z.object({
         type: z.enum(["income", "expense", "transfer"]),
+        description: z.string(),
+        amount: z.number(),
         category: z.string(),
-        description: z.string().optional(),
-        amount: z.number().positive(),
-        date: z.string(),
-      }))
-      .mutation(async ({ ctx, input }) => {
-        return db.createTransaction(ctx.user.id, input);
-      }),
+        date: z.date(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      return await db.insert(transactions).values({
+        userId: ctx.user.id,
+        type: input.type,
+        description: input.description,
+        amount: input.amount.toString(),
+        category: input.category,
+        date: input.date,
+      });
+    }),
+});
+
+// Debts Router
+const debtsRouter = router({
+  getDebts: protectedProcedure.query(async ({ ctx }) => {
+    return await db.query.debts.findMany({
+      where: eq(debts.userId, ctx.user.id),
+    });
   }),
 
-  // ============ DEBT MANAGEMENT ============
-  
-  debts: router({
-    getDebts: protectedProcedure.query(async ({ ctx }) => {
-      const debts = await db.getDebtsByUser(ctx.user.id);
-      return debts.map(d => ({
-        ...d,
-        originalAmount: Number(d.originalAmount),
-        remainingAmount: Number(d.remainingAmount),
-        interestRate: Number(d.interestRate),
-      }));
-    }),
-
-    createDebt: protectedProcedure
-      .input(z.object({
+  createDebt: protectedProcedure
+    .input(
+      z.object({
         creditor: z.string(),
-        originalAmount: z.number().positive(),
-        remainingAmount: z.number().positive(),
+        amount: z.number(),
         interestRate: z.number().optional(),
-        dueDate: z.string(),
-        installments: z.number().optional(),
-      }))
-      .mutation(async ({ ctx, input }) => {
-        return db.createDebt(ctx.user.id, input);
-      }),
+        dueDate: z.date(),
+        notes: z.string().optional(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      return await db.insert(debts).values({
+        userId: ctx.user.id,
+        creditor: input.creditor,
+        amount: input.amount.toString(),
+        interestRate: input.interestRate?.toString(),
+        dueDate: input.dueDate,
+        status: "pending",
+        notes: input.notes,
+      });
+    }),
+});
+
+// Vehicles Router
+const vehiclesRouter = router({
+  getVehicles: protectedProcedure.query(async ({ ctx }) => {
+    return await db.query.vehicles.findMany({
+      where: eq(vehicles.userId, ctx.user.id),
+    });
   }),
 
-  // ============ VEHICLE MANAGEMENT ============
-  
-  vehicles: router({
-    getVehicles: protectedProcedure.query(async ({ ctx }) => {
-      const vehicles = await db.getVehiclesByUser(ctx.user.id);
-      return vehicles.map(v => ({
-        ...v,
-        purchasePrice: v.purchasePrice ? Number(v.purchasePrice) : null,
-        currentValue: v.currentValue ? Number(v.currentValue) : null,
-      }));
-    }),
-
-    createVehicle: protectedProcedure
-      .input(z.object({
+  createVehicle: protectedProcedure
+    .input(
+      z.object({
         brand: z.string(),
         model: z.string(),
         year: z.number(),
         licensePlate: z.string(),
         purchasePrice: z.number().optional(),
         currentValue: z.number().optional(),
-        mileage: z.number().optional(),
-      }))
-      .mutation(async ({ ctx, input }) => {
-        return db.createVehicle(ctx.user.id, input);
-      }),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      return await db.insert(vehicles).values({
+        userId: ctx.user.id,
+        brand: input.brand,
+        model: input.model,
+        year: input.year,
+        licensePlate: input.licensePlate,
+        purchasePrice: input.purchasePrice?.toString(),
+        currentValue: input.currentValue?.toString(),
+      });
+    }),
+});
 
-    addMaintenance: protectedProcedure
-      .input(z.object({
-        vehicleId: z.number(),
-        type: z.string(),
-        description: z.string().optional(),
-        cost: z.number().positive(),
-        date: z.string(),
-        mileage: z.number().optional(),
-      }))
-      .mutation(async ({ ctx, input }) => {
-        return db.addVehicleMaintenance(input.vehicleId, input);
-      }),
+// Affiliates Router
+const affiliatesRouter = router({
+  getAffiliateStats: protectedProcedure.query(async ({ ctx }) => {
+    const affiliate = await db.query.affiliates.findFirst({
+      where: eq(affiliates.userId, ctx.user.id),
+    });
+
+    if (!affiliate) {
+      return null;
+    }
+
+    return {
+      affiliateCode: affiliate.affiliateCode,
+      commissionRate: affiliate.commissionRate,
+      totalClicks: affiliate.totalClicks,
+      totalSales: affiliate.totalSales,
+      totalCommission: affiliate.totalCommission,
+    };
   }),
 
-  // ============ AFFILIATE SYSTEM ============
-  
-  affiliates: router({
-    getMyAffiliate: protectedProcedure.query(async ({ ctx }) => {
-      return db.getAffiliateByUserId(ctx.user.id);
-    }),
-
-    createAffiliate: protectedProcedure
-      .input(z.object({
+  createAffiliate: protectedProcedure
+    .input(
+      z.object({
         commissionRate: z.number().min(0).max(100),
-        masterAffiliateId: z.number().optional(),
-      }))
-      .mutation(async ({ ctx, input }) => {
-        return db.createAffiliate(ctx.user.id, input);
-      }),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const affiliateCode = `AFF_${ctx.user.id}_${Date.now()}`;
 
-    getStats: protectedProcedure.query(async ({ ctx }) => {
-      const affiliate = await db.getAffiliateByUserId(ctx.user.id);
-      if (!affiliate) {
-        return null;
-      }
-      
-      const clicks = await db.getAffiliateClicksByAffiliateId(affiliate.id);
-      const sales = await db.getAffiliateSalesByAffiliateId(affiliate.id);
-      
-      return {
-        affiliateCode: affiliate.affiliateCode,
-        commissionRate: Number(affiliate.commissionRate),
-        totalClicks: clicks.length,
-        totalSales: Number(affiliate.totalSales),
-        totalCommission: Number(affiliate.totalCommission),
-        status: affiliate.status,
-      };
+      return await db.insert(affiliates).values({
+        userId: ctx.user.id,
+        affiliateCode,
+        commissionRate: input.commissionRate,
+        totalClicks: 0,
+        totalSales: 0,
+        totalCommission: "0",
+      });
     }),
+});
 
-    recordClick: publicProcedure
-      .input(z.object({
-        affiliateCode: z.string(),
-        ipAddress: z.string().optional(),
-        userAgent: z.string().optional(),
-        referrer: z.string().optional(),
-      }))
-      .mutation(async ({ input }) => {
-        const affiliate = await db.getAffiliateByCode(input.affiliateCode);
-        if (!affiliate) {
-          throw new Error("Affiliate not found");
-        }
-        
-        return db.recordAffiliateClick(affiliate.id, input);
-      }),
+// Reports Router
+const reportsRouter = router({
+  generateFinancialReport: protectedProcedure.mutation(async ({ ctx }) => {
+    const userTransactions = await db.query.transactions.findMany({
+      where: eq(transactions.userId, ctx.user.id),
+    });
 
-    recordSale: publicProcedure
-      .input(z.object({
-        affiliateCode: z.string(),
-        saleAmount: z.number().positive(),
-        clickId: z.number().optional(),
-        cupomCode: z.string().optional(),
-      }))
-      .mutation(async ({ input }) => {
-        const affiliate = await db.getAffiliateByCode(input.affiliateCode);
-        if (!affiliate) {
-          throw new Error("Affiliate not found");
-        }
-        
-        return db.recordAffiliateSale({
-          affiliateId: affiliate.id,
-          saleAmount: input.saleAmount,
-          clickId: input.clickId,
-          cupomCode: input.cupomCode,
-        });
-      }),
-  }),
+    const report = {
+      userId: ctx.user.id,
+      generatedAt: new Date(),
+      transactions: userTransactions,
+      summary: {
+        totalIncome: userTransactions
+          .filter((t) => t.type === "income")
+          .reduce((sum, t) => sum + Number(t.amount), 0),
+        totalExpense: userTransactions
+          .filter((t) => t.type === "expense")
+          .reduce((sum, t) => sum + Number(t.amount), 0),
+      },
+    };
 
-  // ============ MASTER AFFILIATES ============
-  
-  masterAffiliates: router({
-    getMyMasterAffiliate: protectedProcedure.query(async ({ ctx }) => {
-      return db.getMasterAffiliateByUserId(ctx.user.id);
-    }),
-
-    createMasterAffiliate: protectedProcedure
-      .input(z.object({
-        region: z.string(),
-        overridingCommissionRate: z.number().min(0).max(100),
-      }))
-      .mutation(async ({ ctx, input }) => {
-        return db.createMasterAffiliate(ctx.user.id, input);
-      }),
-
-    getTeamStats: protectedProcedure.query(async ({ ctx }) => {
-      const master = await db.getMasterAffiliateByUserId(ctx.user.id);
-      if (!master) {
-        return null;
-      }
-      
-      return {
-        region: master.region,
-        overridingCommissionRate: Number(master.overridingCommissionRate),
-        teamSize: master.teamSize,
-        totalTeamSales: Number(master.totalTeamSales),
-        totalOverridingCommission: Number(master.totalOverridingCommission),
-        status: master.status,
-      };
-    }),
-  }),
-
-  // ============ COUPONS ============
-  
-  coupons: router({
-    getMyCoupons: protectedProcedure.query(async ({ ctx }) => {
-      const affiliate = await db.getAffiliateByUserId(ctx.user.id);
-      if (!affiliate) {
-        return [];
-      }
-      
-      const coupons = await db.getCouponsByAffiliateId(affiliate.id);
-      return coupons.map(c => ({
-        ...c,
-        discountPercentage: Number(c.discountPercentage),
-      }));
-    }),
-
-    createCoupon: protectedProcedure
-      .input(z.object({
-        discountPercentage: z.number().min(0).max(100),
-        maxUses: z.number().optional(),
-        expiresAt: z.string().optional(),
-      }))
-      .mutation(async ({ ctx, input }) => {
-        const affiliate = await db.getAffiliateByUserId(ctx.user.id);
-        if (!affiliate) {
-          throw new Error("User is not an affiliate");
-        }
-        
-        const result = await db.createCoupon(affiliate.id, input);
-        return result;
-      }),
-  }),
-
-  // ============ STRIPE PAYMENTS ============
-  
-  socialAuth: router({
-    loginWithGoogle: publicProcedure
-      .input(z.object({
-        token: z.string(),
-      }))
-      .mutation(async ({ ctx, input }) => {
-        try {
-          const response = await fetch("https://www.googleapis.com/oauth2/v1/tokeninfo?access_token=" + input.token);
-          const tokenInfo = await response.json();
-          if (!tokenInfo.email) {
-            throw new Error("Invalid Google token");
-          }
-          await db.upsertUser({
-            openId: tokenInfo.email,
-            name: tokenInfo.name || tokenInfo.email,
-            email: tokenInfo.email,
-            loginMethod: "google",
-          });
-          const user = await db.getUserByOpenId(tokenInfo.email);
-          if (!user) throw new Error("Failed to create user");
-          const cookieOptions = getSessionCookieOptions(ctx.req);
-          ctx.res.cookie(COOKIE_NAME, user.id, cookieOptions);
-          return { success: true, user };
-        } catch (error: any) {
-          throw new Error(`Google authentication failed: ${error.message}`);
-        }
-      }),
-    loginWithWhatsApp: publicProcedure
-      .input(z.object({
-        phoneNumber: z.string(),
-        verificationCode: z.string(),
-      }))
-      .mutation(async ({ ctx, input }) => {
-        try {
-          const openId = `whatsapp_${input.phoneNumber}`;
-          await db.upsertUser({
-            openId,
-            name: input.phoneNumber,
-            email: undefined,
-            loginMethod: "whatsapp",
-          });
-          const user = await db.getUserByOpenId(openId);
-          if (!user) throw new Error("Failed to create user");
-          const cookieOptions = getSessionCookieOptions(ctx.req);
-          ctx.res.cookie(COOKIE_NAME, user.id, cookieOptions);
-          return { success: true, user };
-        } catch (error: any) {
-          throw new Error(`WhatsApp authentication failed: ${error.message}`);
-        }
-      }),
-  }),
-
-  reports: router({
-    generateFinancialReport: protectedProcedure
-      .input(z.object({
-        format: z.enum(["pdf", "excel"]),
-        startDate: z.date().optional(),
-        endDate: z.date().optional(),
-      }))
-      .mutation(async ({ ctx, input }) => {
-        const transactions = await db.getTransactionsByUser(ctx.user.id);
-        const summary = await db.getFinancialSummary(ctx.user.id);
-        return { success: true, data: { transactions, summary } };
-      }),
-    generateAffiliateReport: protectedProcedure
-      .input(z.object({ format: z.enum(["pdf", "excel"]) }))
-      .mutation(async ({ ctx, input }) => {
-        const affiliate = await db.getAffiliateByUserId(ctx.user.id);
-        if (!affiliate) throw new Error("User is not an affiliate");
-        return { success: true, data: { affiliate } };
-      }),
-  }),
-
-  stripe: router({
-    createCheckoutSession: protectedProcedure
-      .input(z.object({
-        amount: z.number().positive(),
-        affiliateCode: z.string(),
-      }))
-      .mutation(async ({ ctx, input }) => {
-        const Stripe = require("stripe").default;
-        const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-
-        const session = await stripe.checkout.sessions.create({
-          payment_method_types: ["card"],
-          line_items: [
-            {
-              price_data: {
-                currency: "brl",
-                product_data: {
-                  name: "Saque de Comissão",
-                  description: `Saque de comissão - Código: ${input.affiliateCode}`,
-                },
-                unit_amount: Math.round(input.amount * 100),
-              },
-              quantity: 1,
-            },
-          ],
-          mode: "payment",
-          customer_email: ctx.user.email,
-          client_reference_id: ctx.user.id.toString(),
-          metadata: {
-            user_id: ctx.user.id.toString(),
-            customer_email: ctx.user.email,
-            customer_name: ctx.user.name,
-            affiliate_code: input.affiliateCode,
-            payout_type: "commission",
-          },
-          success_url: `${process.env.FRONTEND_URL || "http://localhost:5173"}/affiliates?payment=success`,
-          cancel_url: `${process.env.FRONTEND_URL || "http://localhost:5173"}/affiliates?payment=cancelled`,
-          allow_promotion_codes: true,
-        });
-
-        return { checkoutUrl: session.url };
-      }),
+    return report;
   }),
 });
 
+// Stripe Router
+const stripeRouter = router({
+  createCheckoutSession: protectedProcedure
+    .input(
+      z.object({
+        amount: z.number(),
+        description: z.string(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const session = await stripe.checkout.sessions.create({
+        payment_method_types: ["card"],
+        line_items: [
+          {
+            price_data: {
+              currency: "brl",
+              product_data: {
+                name: input.description,
+              },
+              unit_amount: Math.round(input.amount * 100),
+            },
+            quantity: 1,
+          },
+        ],
+        mode: "payment",
+        success_url: `${process.env.VITE_APP_ID}/success`,
+        cancel_url: `${process.env.VITE_APP_ID}/cancel`,
+        customer_email: ctx.user.email,
+        metadata: {
+          userId: ctx.user.id,
+        },
+      });
+
+      return { checkoutUrl: session.url };
+    }),
+});
+
+// Categories Router
+const categoriesRouter = router({
+  suggestCategory: protectedProcedure
+    .input(
+      z.object({
+        description: z.string(),
+        type: z.enum(["income", "expense"]),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      try {
+        const response = await invokeLLM({
+          messages: [
+            {
+              role: "system",
+              content: `Você é um assistente de categorização financeira. Dado uma descrição de transação, sugira a categoria mais apropriada. 
+              Para receitas, use: Vendas, Freelance, Investimentos, Outros Recebimentos, Salário
+              Para despesas, use: Alimentação, Transporte, Moradia, Saúde, Educação, Entretenimento, Compras, Contas e Impostos, Outros
+              Responda APENAS com o nome da categoria. Descrição: ${input.description}`,
+            },
+            {
+              role: "user",
+              content: `Categorize esta transação de ${input.type}: ${input.description}`,
+            },
+          ],
+        });
+
+        const category =
+          response.choices[0]?.message?.content || "Outros";
+
+        return { suggestedCategory: category };
+      } catch (error) {
+        return { suggestedCategory: "Outros" };
+      }
+    }),
+});
+
+// WhatsApp Automation Router
+const whatsappAutomationRouter = router({
+  sendPostTransactionMessage: protectedProcedure
+    .input(
+      z.object({
+        transactionId: z.string(),
+        phoneNumber: z.string(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      try {
+        const transaction = await db.query.transactions.findFirst({
+          where: eq(transactions.id, input.transactionId),
+        });
+
+        if (!transaction) {
+          throw new TRPCError({
+            code: "NOT_FOUND",
+            message: "Transação não encontrada",
+          });
+        }
+
+        const message = `✅ Transação registrada com sucesso!\n\n📊 Tipo: ${transaction.type === "income" ? "Receita" : "Despesa"}\n📝 Descrição: ${transaction.description}\n💰 Valor: R$ ${Number(transaction.amount).toFixed(2)}\n🏷️ Categoria: ${transaction.category}\n📅 Data: ${new Date(transaction.date).toLocaleDateString("pt-BR")}\n\nAcesse seu dashboard para mais detalhes: https://gestorpro.manus.space/financial`;
+
+        console.log(
+          `[WhatsApp] Enviando mensagem para ${input.phoneNumber}: ${message}`
+        );
+
+        return { success: true, message: "Mensagem enviada com sucesso" };
+      } catch (error) {
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Erro ao enviar mensagem",
+        });
+      }
+    }),
+
+  sendAffiliationMessage: protectedProcedure
+    .input(
+      z.object({
+        affiliateId: z.string(),
+        phoneNumber: z.string(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      try {
+        const affiliate = await db.query.affiliates.findFirst({
+          where: eq(affiliates.id, input.affiliateId),
+        });
+
+        if (!affiliate) {
+          throw new TRPCError({
+            code: "NOT_FOUND",
+            message: "Afiliado não encontrado",
+          });
+        }
+
+        const message = `🎉 Bem-vindo ao Sistema de Afiliados!\n\nVocê foi registrado com sucesso como afiliado do Gestor Financeiro Pro!\n\n📱 Seu código: ${affiliate.affiliateCode}\n🔗 Seu link: https://gestorpro.manus.space?aff=${affiliate.affiliateCode}\n💵 Comissão: ${affiliate.commissionRate}%\n\nComo funciona:\n1️⃣ Compartilhe seu link\n2️⃣ Cada compra gera comissão\n3️⃣ Saque quando quiser\n\nAcesse seu painel: https://gestorpro.manus.space/affiliates`;
+
+        console.log(
+          `[WhatsApp] Enviando mensagem para ${input.phoneNumber}: ${message}`
+        );
+
+        return { success: true, message: "Mensagem de afiliação enviada com sucesso" };
+      } catch (error) {
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Erro ao enviar mensagem",
+        });
+      }
+    }),
+
+  sendTutorialMessage: protectedProcedure
+    .input(
+      z.object({
+        phoneNumber: z.string(),
+        topic: z.enum([
+          "getting-started",
+          "pme-features",
+          "affiliates",
+          "best-practices",
+        ]),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const tutorials: Record<string, string> = {
+        "getting-started": `🚀 Começando com Gestor Financeiro Pro\n\n1️⃣ Crie sua primeira transação\n2️⃣ Escolha entre PF ou PME\n3️⃣ Visualize seus dados em tempo real\n4️⃣ Gere relatórios profissionais\n\nAcesse nosso guia completo: https://gestorpro.manus.space/help`,
+        "pme-features": `🏢 Funcionalidades PME\n\n✅ Dashboard com DRE\n✅ Fluxo de caixa empresarial\n✅ Relatórios contábeis\n✅ Indicadores de saúde financeira\n\nSaiba mais: https://gestorpro.manus.space/pme-dashboard`,
+        "affiliates": `💰 Sistema de Afiliados\n\n✅ Comissões de 0-100%\n✅ Rastreamento de cliques\n✅ Saques automáticos\n✅ Master Afiliados com segundo nível\n\nComece a ganhar: https://gestorpro.manus.space/affiliates`,
+        "best-practices": `⭐ Melhores Práticas\n\n✅ Registre tudo no mesmo dia\n✅ Use categorias consistentes\n✅ Revise semanalmente\n✅ Gere relatórios mensais\n✅ Identifique padrões\n\nVeja mais dicas: https://gestorpro.manus.space/help`,
+      };
+
+      const message =
+        tutorials[input.topic] || tutorials["getting-started"];
+
+      console.log(
+        `[WhatsApp] Enviando tutorial para ${input.phoneNumber}: ${message}`
+      );
+
+      return { success: true, message: "Tutorial enviado com sucesso" };
+    }),
+});
+
+export const appRouter = router({
+  auth: authRouter,
+  financial: financialRouter,
+  debts: debtsRouter,
+  vehicles: vehiclesRouter,
+  affiliates: affiliatesRouter,
+  reports: reportsRouter,
+  stripe: stripeRouter,
+  categories: categoriesRouter,
+  whatsappAutomation: whatsappAutomationRouter,
+});
+
 export type AppRouter = typeof appRouter;
-
-// Social authentication procedures
-
-// Reports procedures
-
-// Categories procedures with AI

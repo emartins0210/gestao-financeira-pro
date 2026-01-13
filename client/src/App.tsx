@@ -15,6 +15,9 @@ const Vehicles = lazy(() => import("./pages/Vehicles"));
 const Affiliates = lazy(() => import("./pages/Affiliates"));
 const RegionalExpansion = lazy(() => import("./pages/RegionalExpansion"));
 const LeadershipDashboard = lazy(() => import("./pages/LeadershipDashboard"));
+const PMEDashboard = lazy(() => import("./pages/PMEDashboard"));
+const Help = lazy(() => import("./pages/Help"));
+const PlanSelection = lazy(() => import("./pages/PlanSelection"));
 
 function LoadingFallback() {
   return (
@@ -29,6 +32,11 @@ function Router() {
     <Switch>
       <Route path={"/login"} component={Login} />
       <Route path={"\\"} component={Home} />
+      <Route path={"/plans"}>
+        <Suspense fallback={<LoadingFallback />}>
+          <PlanSelection />
+        </Suspense>
+      </Route>
       <Route path={"/financial"}>
         <Suspense fallback={<LoadingFallback />}>
           <Financial />
@@ -57,6 +65,16 @@ function Router() {
       <Route path={"/leadership"}>
         <Suspense fallback={<LoadingFallback />}>
           <LeadershipDashboard />
+        </Suspense>
+      </Route>
+      <Route path={"/pme-dashboard"}>
+        <Suspense fallback={<LoadingFallback />}>
+          <PMEDashboard />
+        </Suspense>
+      </Route>
+      <Route path={"/help"}>
+        <Suspense fallback={<LoadingFallback />}>
+          <Help />
         </Suspense>
       </Route>
       <Route path={"/404"} component={NotFound} />

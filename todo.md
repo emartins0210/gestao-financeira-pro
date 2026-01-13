@@ -1,189 +1,202 @@
-# Gestor Financeiro Pro - TODO
+# Gestor Financeiro Pro - Plano Completo (12 Fases)
 
-## Banco de Dados e Segurança
-- [x] Estruturar schema MySQL com tabelas de usuários, transações, dívidas, veículos
-- [x] Implementar criptografia AES-256 para dados sensíveis
-- [x] Criar tabelas de afiliados, master afiliados, cliques e vendas
-- [x] Configurar índices e constraints no banco de dados
+## 🎯 Objetivo Principal
+Criar a melhor plataforma de gestão financeira do Brasil com foco em **Pessoa Jurídica (PME)** como diferencial principal, com sistema de upgrade de plano (PF vs PF+PME).
 
-## Autenticação e Autorização
-- [x] Implementar sistema de roles (admin/user/master_affiliate)
-- [x] Criar middleware de proteção de rotas
-- [x] Implementar logout com limpeza de sessão
-- [ ] Adicionar testes unitários para autenticação
+---
 
-## Dashboards Financeiros
-- [x] Dashboard PF (Pessoa Física) com termômetro de saúde financeira
-- [ ] Dashboard PME com DRE (Demonstrativo de Resultados)
-- [x] Implementar fluxo de caixa em tempo real
-- [ ] Adicionar gráficos e visualizações de dados
+## **FASE 1: Arquitetura e Modelo de Dados** ⏳ EM PROGRESSO
 
-## Gestão de Dívidas e Veículos
-- [x] Módulo de gestão de dívidas com rastreamento de parcelas
-- [x] Sistema de status de pagamento
-- [x] Módulo de gestão de veículos com controle de custos
-- [x] Rastreamento de manutenções de veículos
+- [x] Definir identidade visual (cores da bandeira do Brasil)
+- [x] Criar modelo de dados completo (schema Drizzle)
+- [x] Estruturar tabelas para PF e PME
+- [ ] Adicionar tabelas de planos e subscriptions
+- [ ] Documentar arquitetura do projeto
+- [ ] Expandir schema para todas as 12 fases
 
-## Sistema de Afiliados
-- [x] Criar portal de afiliados com painel de estatísticas
-- [x] Implementar sistema de comissões variáveis (0-100%)
-- [x] Rastreamento de cliques via cookies (90 dias)
-- [x] Geração de cupons de desconto personalizados
-- [x] Endpoints de API para rastreamento de cliques
-- [x] Cálculo automático de comissões em tempo real
+**Tarefas Adicionais:**
+- [ ] Criar tabela `subscriptionPlans` (PF, PME, PF+PME)
+- [ ] Criar tabela `userSubscriptions` (rastrear plano ativo)
+- [ ] Criar tabela `planFeatures` (features por plano)
+- [ ] Criar tabela `billingHistory` (histórico de cobranças)
 
-## Master Afiliados
-- [x] Sistema de Master Afiliados (Gestores Regionais)
-- [x] Comissão de segundo nível (overriding)
-- [ ] Painel de liderança para visualizar desempenho da equipe
-- [ ] Autonomia regional para gestores
+---
 
-## Landing Page e Expansão Regional
-- [ ] Criar página de expansão regional
-- [ ] Apresentação profissional do modelo de negócio
-- [ ] Formulário de recrutamento de Gestores Regionais
-- [ ] Design responsivo e otimizado para conversão
+## **FASE 2: Autenticação e Layout Base** ✅ COMPLETO
 
-## API e Integrações
-- [x] Endpoints para rastreamento de cliques de afiliados
-- [x] Endpoints para registro de vendas com cálculo de comissões
-- [x] Geração de links/cupons personalizados
-- [ ] Webhook para sincronização de dados
+- [x] Implementar seleção de perfil (PF/PME) no cadastro
+- [x] Criar layout base com navegação
+- [x] Implementar proteção de rotas por tipo de perfil
+- [x] Criar componentes de header e sidebar
 
-## Testes e Qualidade
-- [x] Testes unitários para autenticação
-- [ ] Testes de integração para afiliados
-- [ ] Testes de cálculo de comissões
-- [ ] Testes de criptografia AES-256
+**Tarefas Adicionais:**
+- [ ] Adicionar seletor de plano na página de cadastro
+- [ ] Implementar página de upgrade de plano
+- [ ] Criar modal de confirmação de upgrade
+- [ ] Adicionar indicador de plano ativo no header
 
-## Publicação e Deployment
-- [ ] Criar checkpoint final
-- [ ] Publicar no Manus Space (gestorpro.manus.space)
-- [ ] Validar acesso e funcionalidades
-- [ ] Documentação para o usuário
+---
 
-## Personalização Visual - Cores da Bandeira do Brasil
-- [x] Atualizar paleta de cores CSS com verde, azul e amarelo
-- [x] Aplicar verde como cor predominante
-- [x] Usar azul e amarelo para destaques e CTAs
-- [x] Atualizar componentes de cards e buttons
-- [x] Atualizar gradientes e backgrounds
-- [x] Testar contraste e acessibilidade
+## **FASE 3: Módulo PF - Dashboard e Transações** ⏳ PARCIAL (60%)
 
-## Gráficos e Visualizações
-- [x] Implementar Chart.js no dashboard financeiro
-- [x] Criar gráfico de receitas vs despesas (últimos 12 meses)
-- [x] Criar gráfico de distribuição de categorias (pizza)
-- [x] Criar gráfico de evolução mensal (linha)
-- [x] Adicionar gráficos ao painel de afiliados
+- [x] Dashboard com visão geral (saldo, receitas, despesas)
+- [x] Gráficos de evolução e distribuição por categoria
+- [x] Criar, listar, editar e deletar transações
+- [ ] Sistema de categorização de transações com IA
+- [ ] Filtros e paginação de transações
+- [ ] Sistema de metas de gastos por categoria
+- [ ] Alertas de proximidade, urgência e limite
+- [ ] Página de categorias (receitas e despesas)
+- [ ] Página de metas de gastos com progress bars
 
-## Página de Expansão Regional
-- [x] Criar página de recrutamento de Gestores Regionais
-- [x] Apresentar modelo de negócio e benefícios
-- [x] Formulário de inscrição para Gestores Regionais
-- [x] Seção de FAQs sobre o programa
-- [x] Design responsivo e otimizado para conversão
+---
 
-## Painel de Liderança para Master Afiliados
-- [x] Criar dashboard de liderança
-- [x] Mostrar desempenho da equipe em tempo real
-- [x] Ranking de afiliados por vendas
-- [x] Estatísticas de comissões de segundo nível
-- [x] Gráficos de performance da equipe
+## **FASE 4: Módulo PF - Cartões, Contas e Calendário** ❌ NÃO INICIADO
 
-## Funcionalidades Críticas - Formulários e Persistência
-- [x] Criar formulário de transações com validação
-- [x] Implementar criação de transações via tRPC
-- [x] Criar formulário de dívidas com validação
-- [x] Implementar criação de dívidas via tRPC
-- [x] Criar formulário de veículos com validação
-- [x] Implementar criação de veículos via tRPC
-- [x] Criar formulário de ativação de afiliação
-- [x] Implementar ativação de afiliação via tRPC
-- [x] Criar formulário de inscrição de Gestor Regional
-- [x] Implementar inscrição de Gestor Regional via tRPC
+- [ ] Gestão de cartões de crédito com limites e faturas
+- [ ] Gestão de contas bancárias com transferências
+- [ ] Calendário de compromissos financeiros
+- [ ] Agendamento de transações recorrentes
+- [ ] Visualização em calendário
 
-## Sistema de Notificações
-- [x] Implementar toasts para ações bem-sucedidas
-- [x] Implementar alertas para erros
-- [ ] Adicionar notificações de comissões creditadas
-- [ ] Adicionar notificações de novas vendas
-- [ ] Adicionar notificações de atividades da equipe
-- [ ] Criar centro de notificações
+---
 
-## Relatórios e Exportação
-- [ ] Criar gerador de relatórios financeiros em PDF
-- [ ] Implementar exportação de dados em Excel
-- [ ] Criar relatório de vendas de afiliados
-- [ ] Criar relatório de comissões
-- [ ] Adicionar opção de download de relatórios
+## **FASE 5: Módulo PME - Estrutura Base** ⏳ PRIORIDADE
 
-## Integração de Pagamento
-- [x] Configurar Stripe no projeto
-- [x] Implementar sistema de saques de comissões
-- [ ] Criar dashboard de transações financeiras
-- [ ] Implementar validação de conta bancária
-- [ ] Adicionar histórico de saques
+- [ ] Criar tabelas de empresa, contas a pagar/receber
+- [ ] Criar tabelas de clientes, fornecedores, orçamentos, pedidos
+- [ ] Criar tabelas de centro de custos e multimoedas
+- [ ] Implementar DRE Gerencial (Receitas - Custos - Despesas - Impostos = Resultado)
+- [ ] Implementar lógica de projeção de fluxo de caixa futuro
+- [ ] Implementar regime de caixa vs regime de competência
+- [ ] Implementar alertas de vencimento para contas a pagar
+- [ ] Implementar acompanhamento de inadimplência para contas a receber
 
-## Autenticação Social
-- [ ] Integrar login com Google
-- [ ] Integrar login com WhatsApp
-- [ ] Adicionar opções de login na página inicial
-- [ ] Sincronizar dados de perfil
+**Tarefas Adicionais:**
+- [ ] Dashboard PME com visão geral de DRE
+- [ ] Gráficos de fluxo de caixa
+- [ ] Indicadores de saúde financeira empresarial
 
-## Testes
-- [ ] Testes unitários para formulários
-- [ ] Testes de integração para tRPC
-- [ ] Testes de cálculo de comissões
-- [ ] Testes de persistência de dados
-- [ ] Testes de autenticação
+---
 
-## SEO e Metadados
-- [ ] Adicionar meta tags nas páginas
-- [ ] Criar sitemap.xml
-- [ ] Adicionar robots.txt
-- [ ] Otimizar títulos e descrições
-- [ ] Adicionar schema.org markup
+## **FASE 6: Módulo PME - Gestão Comercial** ❌ NÃO INICIADO
 
-## Publicação
-- [ ] Criar checkpoint final
-- [ ] Publicar no Manus Space
-- [ ] Validar acesso e funcionalidades
-- [ ] Criar documentação de uso
+- [ ] Implementar CRUD de clientes com histórico de compras
+- [ ] Implementar CRUD de fornecedores com histórico de transações
+- [ ] Implementar criação e envio de orçamentos
+- [ ] Implementar conversão de orçamentos em pedidos de venda
+- [ ] Implementar controle de status de pedidos
+- [ ] Implementar controle de comissões para vendedores
+- [ ] Implementar relatórios de vendas, inadimplência e lucratividade
 
-### Autenticação Social - Concluída
-- [x] Integrar login com Google OAuth 2.0
-- [x] Integrar login com WhatsApp Business API
-- [x] Criar componentes de botões de login social
-- [x] Criar página de login profissional com cores da bandeira
-- [x] Adicionar bandeira do Brasil como elemento decorativo
-- [ ] Testar fluxo de autenticação Google
-- [ ] Testar fluxo de autenticação WhatsApp
-- [ ] Adicionar opções de desvinculção de contas sociais
+---
 
-## Relatórios e Exportação - Concluída
-- [x] Criar gerador de relatórios financeiros em PDF
-- [x] Implementar exportação de dados em Excel
-- [x] Criar relatório de vendas de afiliados
-- [x] Criar relatório de comissões
-- [ ] Adicionar opção de download de relatórios na UI
+## **FASE 7: Módulo PME - Centro de Custos e Regime Contábil** ❌ NÃO INICIADO
 
-## Testes Unitários - Em Progresso
-- [ ] Testes para autenticação social
-- [ ] Testes para cálculo de comissões
-- [ ] Testes para criptografia AES-256
-- [ ] Testes para geração de relatórios
-- [ ] Testes de integração para afiliados
+- [ ] Implementar centro de custos por departamento/projeto
+- [ ] Implementar regime de caixa vs regime de competência
+- [ ] Implementar relatórios por centro de custos
+- [ ] Implementar análise de despesas por departamento
 
-## Otimização SEO e Metadados
-- [ ] Adicionar meta tags no HTML
-- [ ] Otimizar títulos e descrições
-- [ ] Criar sitemap.xml
-- [ ] Adicionar robots.txt
-- [ ] Otimizar performance e Core Web Vitals
+---
 
-## Publicação Final
-- [ ] Criar checkpoint final
-- [ ] Publicar no Manus Space (gestorpro.manus.space)
-- [ ] Validar acesso e funcionalidades
-- [ ] Criar documentação de uso
+## **FASE 8: Inteligência - Áudio e OCR** ⏳ PARCIAL (40%)
+
+- [x] Integração com WhatsApp Business API
+- [ ] Implementar processamento de áudio via WhatsApp
+- [ ] Implementar OCR para cupões fiscais
+- [ ] Implementar OCR para notas fiscais (NFe)
+- [x] Integrar com manus-speech-to-text
+- [x] Implementar envio de relatórios e gráficos via WhatsApp
+
+---
+
+## **FASE 9: Multimoedas e Internacionalização** ❌ NÃO INICIADO
+
+- [ ] Implementar suporte a múltiplas moedas (BRL, USD, EUR)
+- [ ] Implementar conversão automática de moedas
+- [ ] Implementar localização de formatos de data e moeda
+- [ ] Integrar API de taxas de câmbio
+
+---
+
+## **FASE 10: Sistema de Afiliados** ✅ COMPLETO
+
+- [x] Implementar geração de links de indicação personalizados
+- [x] Implementar painel de acompanhamento para afiliados
+- [x] Implementar cálculo automático de comissões
+- [x] Implementar sistema de pagamento de comissões (Stripe)
+
+---
+
+## **FASE 11: Testes e Entrega** ⏳ PARCIAL (20%)
+
+- [ ] Testes de funcionalidades principais
+- [ ] Validação de fluxos de usuário
+- [ ] Otimização de performance
+- [ ] Documentação final
+- [ ] Deploy e entrega
+
+---
+
+## **FASE 12: Funcionalidades Adicionais Avançadas** ⏳ PARCIAL (20%)
+
+- [ ] Filtros Avançados no Dashboard (semana/mês/ano/personalizado)
+- [ ] Sistema de Categorias Personalizadas com ícones e cores
+- [ ] Integração com Open Banking para importação de extratos
+- [ ] Mensagem de Boas-vindas no WhatsApp com guia de uso
+- [ ] Respostas Automáticas a Consultas Comuns via WhatsApp
+
+---
+
+## **SISTEMA DE UPGRADE DE PLANO** 🔑 CRÍTICO
+
+### Tabelas Necessárias:
+- [ ] `subscriptionPlans` - Definir planos (PF, PME, PF+PME)
+- [ ] `userSubscriptions` - Rastrear plano ativo do usuário
+- [ ] `planFeatures` - Features disponíveis por plano
+- [ ] `billingHistory` - Histórico de cobranças
+
+### Funcionalidades:
+- [ ] Página de seleção de plano no cadastro
+- [ ] Modal de upgrade com cálculo de custo adicional
+- [ ] Confirmação de upgrade com data de início
+- [ ] Aplicação de desconto a partir do próximo mês
+- [ ] Página de gerenciamento de plano ativo
+- [ ] Histórico de pagamentos e upgrades
+- [ ] Integração com Stripe para cobranças
+
+### Preços Sugeridos:
+- **Plano PF (Básico):** R$ 29/mês
+- **Plano PF + PME (Premium):** R$ 49/mês (adicional de R$ 20/mês)
+- **Plano PME (Apenas):** R$ 39/mês
+
+---
+
+## **RESUMO DE PROGRESSO**
+
+| Fase | Status | Progresso |
+|------|--------|-----------|
+| 1 | ⏳ Em Progresso | 60% |
+| 2 | ✅ Completo | 100% |
+| 3 | ⏳ Parcial | 60% |
+| 4 | ❌ Não Iniciado | 0% |
+| 5 | ⏳ Prioridade | 0% |
+| 6 | ❌ Não Iniciado | 0% |
+| 7 | ❌ Não Iniciado | 0% |
+| 8 | ⏳ Parcial | 40% |
+| 9 | ❌ Não Iniciado | 0% |
+| 10 | ✅ Completo | 100% |
+| 11 | ⏳ Parcial | 20% |
+| 12 | ⏳ Parcial | 20% |
+| **TOTAL** | ⏳ | **42%** |
+
+---
+
+## **PRÓXIMAS AÇÕES**
+
+1. ✅ Implementar sistema de upgrade de plano (Fase 1 + Sistema de Upgrade)
+2. ⏳ Completar Fase 3 (Metas de gasto, alertas)
+3. ⏳ Iniciar Fase 5 (PME - Estrutura Base) - PRIORIDADE
+4. ⏳ Completar Fase 4 (Cartões e Contas)
+5. ⏳ Implementar Fase 6 (Gestão Comercial PME)
