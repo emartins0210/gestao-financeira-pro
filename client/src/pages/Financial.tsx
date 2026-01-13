@@ -10,6 +10,9 @@ import { AddTransactionDialog } from "@/components/AddTransactionDialog";
 import { UserTypeToggle } from "@/components/UserTypeToggle";
 import { SpendingLimitsCard } from "@/components/SpendingLimitsCard";
 import { CompoundInterestCalculator } from "@/components/CompoundInterestCalculator";
+import { CreditCardsCard } from "@/components/CreditCardsCard";
+import { BankAccountsCard } from "@/components/BankAccountsCard";
+import { FinancialCalendarCard } from "@/components/FinancialCalendarCard";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
 export default function Financial() {
@@ -220,6 +223,19 @@ export default function Financial() {
         {/* Compound Interest Calculator */}
         <div className="mb-8">
           <CompoundInterestCalculator />
+        </div>
+
+        {/* Fase 4 - Cartões, Contas e Calendário */}
+        <div className="mb-8">
+          <CreditCardsCard />
+        </div>
+
+        <div className="mb-8">
+          <BankAccountsCard />
+        </div>
+
+        <div className="mb-8">
+          <FinancialCalendarCard />
         </div>
 
         {/* Transactions */}

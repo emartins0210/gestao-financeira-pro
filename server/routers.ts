@@ -10,6 +10,9 @@ import Stripe from "stripe";
 import { plansRouter } from "./plans-router";
 import { spendingGoalsRouter } from "./spending-goals-router";
 import { investmentRouter } from "./investment-router";
+import { creditCardsRouter } from "./credit-cards-router";
+import { bankAccountsRouter } from "./bank-accounts-router";
+import { financialCalendarRouter } from "./financial-calendar-router";
 import { COOKIE_NAME } from "../shared/const";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
@@ -436,6 +439,9 @@ export const appRouter = router({
   plans: plansRouter,
   spendingGoals: spendingGoalsRouter,
   investment: investmentRouter,
+  creditCards: creditCardsRouter,
+  bankAccounts: bankAccountsRouter,
+  financialCalendar: financialCalendarRouter,
 });
 
 export type AppRouter = typeof appRouter;
