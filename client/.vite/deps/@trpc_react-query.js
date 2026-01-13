@@ -14,6 +14,9 @@ import {
   useSuspenseQuery
 } from "./chunk-QBJSHGVY.js";
 import {
+  require_jsx_runtime
+} from "./chunk-CIZJCDOP.js";
+import {
   TRPCClientError,
   TRPCUntypedClient,
   clientCallTypeToProcedureType,
@@ -43,10 +46,7 @@ import {
   unstable_httpSubscriptionLink,
   unstable_localLink,
   wsLink
-} from "./chunk-URG6B4IB.js";
-import {
-  require_jsx_runtime
-} from "./chunk-CIZJCDOP.js";
+} from "./chunk-G63FMIRV.js";
 import {
   require_react
 } from "./chunk-OSSR7IIA.js";

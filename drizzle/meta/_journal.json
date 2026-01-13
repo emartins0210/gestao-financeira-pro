@@ -50,6 +50,13 @@
       "when": 1768310757149,
       "tag": "0006_skinny_shape",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1768327449357,
+      "tag": "0007_premium_vivisector",
+      "breakpoints": true
     }
   ]
 }

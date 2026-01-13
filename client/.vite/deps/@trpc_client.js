@@ -24,7 +24,7 @@ import {
   unstable_httpSubscriptionLink,
   unstable_localLink,
   wsLink
-} from "./chunk-URG6B4IB.js";
+} from "./chunk-G63FMIRV.js";
 import "./chunk-G3PMV62Z.js";
 export {
   TRPCClientError,

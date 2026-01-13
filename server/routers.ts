@@ -30,6 +30,9 @@ import { dailyTipsAnalyticsRouter } from "./daily-tips-analytics-router";
 import { dailyTipsI18nRouter } from "./daily-tips-i18n-router";
 import { advancedAnalyticsRouter } from "./advanced-analytics-router";
 import { exportReportsRouter } from "./export-reports-router";
+import { adminRouter } from "./routers/adminRouter";
+import { metricsRouter } from "./routers/metricsRouter";
+import { exportRouter } from "./routers/exportRouter";
 import { COOKIE_NAME } from "../shared/const";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
@@ -476,6 +479,9 @@ export const appRouter = router({
   dailyTipsI18n: dailyTipsI18nRouter,
   advancedAnalytics: advancedAnalyticsRouter,
   exportReports: exportReportsRouter,
+  admin: adminRouter,
+  metrics: metricsRouter,
+  export: exportRouter,
 });
 
 export type AppRouter = typeof appRouter;

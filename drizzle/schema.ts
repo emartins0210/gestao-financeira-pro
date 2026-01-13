@@ -671,3 +671,113 @@ export type ExchangeRate = typeof exchangeRates.$inferSelect;
 export type InsertExchangeRate = typeof exchangeRates.$inferInsert;
 export type MultiCurrencyTransaction = typeof multiCurrencyTransactions.$inferSelect;
 export type InsertMultiCurrencyTransaction = typeof multiCurrencyTransactions.$inferInsert;
+
+
+/**
+ * ==========================================
+ * FASE 12: Painel Administrativo
+ * ==========================================
+ */
+
+/**
+ * Administradores do sistema (Master e Secundários)
+ */
+export const administrators = mysqlTable("administrators", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().unique(), // Referência ao usuário
+  email: varchar("email", { length: 320 }).notNull().unique(),
+  passwordHash: varchar("passwordHash", { length: 255 }).notNull(),
+  role: mysqlEnum("role", ["master", "secondary"]).notNull(), // Master ou Secundário
+  status: mysqlEnum("status", ["active", "inactive", "suspended"]).default("active").notNull(),
+  lastLogin: timestamp("lastLogin"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Administrator = typeof administrators.$inferSelect;
+export type InsertAdministrator = typeof administrators.$inferInsert;
+
+/**
+ * Permissões de administradores secundários
+ */
+export const adminPermissions = mysqlTable("adminPermissions", {
+  id: int("id").autoincrement().primaryKey(),
+  adminId: int("adminId").notNull(), // Referência ao administrador
+  permission: varchar("permission", { length: 100 }).notNull(), // Ex: "view_users", "view_transactions", "view_revenue", etc
+  canView: boolean("canView").default(false).notNull(),
+  canExport: boolean("canExport").default(false).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AdminPermission = typeof adminPermissions.$inferSelect;
+export type InsertAdminPermission = typeof adminPermissions.$inferInsert;
+
+/**
+ * Configurações do painel administrativo
+ */
+export const adminSettings = mysqlTable("adminSettings", {
+  id: int("id").autoincrement().primaryKey(),
+  settingKey: varchar("settingKey", { length: 100 }).notNull().unique(), // Ex: "email_morning_time", "email_evening_time"
+  settingValue: text("settingValue").notNull(),
+  description: text("description"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AdminSetting = typeof adminSettings.$inferSelect;
+export type InsertAdminSetting = typeof adminSettings.$inferInsert;
+
+/**
+ * Logs de atividades do painel administrativo
+ */
+export const adminActivityLogs = mysqlTable("adminActivityLogs", {
+  id: int("id").autoincrement().primaryKey(),
+  adminId: int("adminId").notNull(), // Qual admin fez a ação
+  action: varchar("action", { length: 100 }).notNull(), // Ex: "view_dashboard", "export_pdf", "change_password"
+  resource: varchar("resource", { length: 100 }), // Ex: "users", "transactions", "revenue"
+  details: text("details"), // Detalhes adicionais em JSON
+  ipAddress: varchar("ipAddress", { length: 45 }),
+  userAgent: text("userAgent"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type AdminActivityLog = typeof adminActivityLogs.$inferSelect;
+export type InsertAdminActivityLog = typeof adminActivityLogs.$inferInsert;
+
+/**
+ * Métricas de plataforma (cache para performance)
+ */
+export const platformMetrics = mysqlTable("platformMetrics", {
+  id: int("id").autoincrement().primaryKey(),
+  metricType: varchar("metricType", { length: 100 }).notNull(), // Ex: "active_users", "total_revenue", "transactions_count"
+  metricValue: decimal("metricValue", { precision: 18, scale: 2 }).notNull(),
+  period: mysqlEnum("period", ["hourly", "daily", "weekly", "monthly"]).notNull(),
+  timestamp: timestamp("timestamp").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type PlatformMetric = typeof platformMetrics.$inferSelect;
+export type InsertPlatformMetric = typeof platformMetrics.$inferInsert;
+
+/**
+ * Relatórios agendados
+ */
+export const scheduledReports = mysqlTable("scheduledReports", {
+  id: int("id").autoincrement().primaryKey(),
+  adminId: int("adminId").notNull(), // Admin que criou o relatório
+  reportType: varchar("reportType", { length: 100 }).notNull(), // Ex: "daily_summary", "weekly_analytics"
+  schedule: varchar("schedule", { length: 100 }).notNull(), // Ex: "08:00", "18:00", "0 8 * * *" (cron)
+  recipients: text("recipients").notNull(), // JSON array de emails
+  format: mysqlEnum("format", ["pdf", "csv", "email"]).notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  lastSentAt: timestamp("lastSentAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ScheduledReport = typeof scheduledReports.$inferSelect;
+export type InsertScheduledReport = typeof scheduledReports.$inferInsert;
+
+export type AdminActivityLog = typeof adminActivityLogs.$inferSelect;
+export type InsertAdminActivityLog = typeof adminActivityLogs.$inferInsert;
