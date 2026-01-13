@@ -18,6 +18,7 @@ import { ClientsCard } from "@/components/ClientsCard";
 import { SuppliersCard } from "@/components/SuppliersCard";
 import { AccountsPayableCard } from "@/components/AccountsPayableCard";
 import { AccountsReceivableCard } from "@/components/AccountsReceivableCard";
+import { DREGerencial } from "@/components/DREGerencial";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
 export default function Financial() {
@@ -265,6 +266,11 @@ export default function Financial() {
             </div>
             <div className="mb-8">
               <AccountsReceivableCard />
+            </div>
+            
+            {/* DRE Gerencial */}
+            <div className="mb-8">
+              <DREGerencial />
             </div>
           </>
         )}
