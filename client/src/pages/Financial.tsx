@@ -41,11 +41,11 @@ export default function Financial() {
             <CardContent>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className={`text-3xl font-bold ${healthColor}`}>{Math.round(healthScore)}%</p>
+                <div className={`text-3xl font-bold ${healthColor}`}>{Math.round(healthScore)}%</div>
                   <p className="text-xs text-gray-600 mt-1">Termômetro de saúde</p>
                 </div>
-                <div className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center">
-                  <DollarSign className="w-8 h-8 text-gray-600" />
+                <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
+                  <DollarSign className="w-8 h-8 text-green-600" />
                 </div>
               </div>
             </CardContent>
@@ -58,10 +58,10 @@ export default function Financial() {
             <CardContent>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-3xl font-bold text-green-600">R$ {(summary?.totalIncome || 0).toFixed(2)}</p>
+                  <p className="text-3xl font-bold text-green-700">R$ {(summary?.totalIncome || 0).toFixed(2)}</p>
                   <p className="text-xs text-gray-600 mt-1">Total de receitas</p>
                 </div>
-                <TrendingUp className="w-8 h-8 text-green-600" />
+                <TrendingUp className="w-8 h-8 text-green-700" />
               </div>
             </CardContent>
           </Card>
@@ -89,15 +89,15 @@ export default function Financial() {
             <CardDescription>Diferença entre receitas e despesas</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="flex items-center justify-between">
-              <div>
-                <p className={`text-4xl font-bold ${summary && summary.balance >= 0 ? "text-green-600" : "text-red-600"}`}>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className={`text-4xl font-bold ${summary && summary.balance >= 0 ? "text-green-700" : "text-red-600"}`}>
                   R$ {(summary?.balance || 0).toFixed(2)}
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-sm text-gray-600">Receitas: R$ {(summary?.totalIncome || 0).toFixed(2)}</p>
-                <p className="text-sm text-gray-600">Despesas: R$ {(summary?.totalExpense || 0).toFixed(2)}</p>
+                <p className="text-sm text-gray-600">Receitas: <span className="font-semibold text-green-700">R$ {(summary?.totalIncome || 0).toFixed(2)}</span></p>
+                <p className="text-sm text-gray-600">Despesas: <span className="font-semibold text-red-600">R$ {(summary?.totalExpense || 0).toFixed(2)}</span></p>
               </div>
             </div>
           </CardContent>
@@ -113,13 +113,13 @@ export default function Financial() {
             {transactions && transactions.length > 0 ? (
               <div className="space-y-4">
                 {transactions.slice(0, 10).map((transaction) => (
-                  <div key={transaction.id} className="flex items-center justify-between p-3 border rounded-lg">
+                    <div key={transaction.id} className="flex items-center justify-between p-3 border rounded-lg hover:bg-green-50">
                     <div>
                       <p className="font-medium">{transaction.category}</p>
                       <p className="text-sm text-gray-600">{transaction.description}</p>
                     </div>
                     <div className="text-right">
-                      <p className={`font-semibold ${transaction.type === "income" ? "text-green-600" : "text-red-600"}`}>
+                      <p className={`font-semibold ${transaction.type === "income" ? "text-green-700" : "text-red-600"}`}>
                         {transaction.type === "income" ? "+" : "-"} R$ {transaction.amount.toFixed(2)}
                       </p>
                       <p className="text-xs text-gray-600">{new Date(transaction.date).toLocaleDateString("pt-BR")}</p>

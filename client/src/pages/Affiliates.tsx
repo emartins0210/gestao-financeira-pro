@@ -57,7 +57,7 @@ export default function Affiliates() {
                 <CardTitle className="text-sm font-medium">Taxa de Comissão</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-3xl font-bold text-blue-600">{stats.commissionRate}%</p>
+                <p className="text-3xl font-bold text-green-700">{stats.commissionRate}%</p>
                 <p className="text-xs text-gray-600 mt-1">Por venda</p>
               </CardContent>
             </Card>
@@ -77,7 +77,7 @@ export default function Affiliates() {
                 <CardTitle className="text-sm font-medium">Comissões Ganhas</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-3xl font-bold text-green-600">R$ {(stats.totalCommission || 0).toFixed(2)}</p>
+                <p className="text-3xl font-bold text-green-700">R$ {(stats.totalCommission || 0).toFixed(2)}</p>
                 <p className="text-xs text-gray-600 mt-1">Total acumulado</p>
               </CardContent>
             </Card>

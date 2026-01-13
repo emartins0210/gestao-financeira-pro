@@ -18,7 +18,7 @@ export default function Home() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-800">
+      <div className="min-h-screen bg-gradient-to-br from-green-600 to-green-800">
         <div className="container mx-auto px-4 py-20">
           <div className="max-w-2xl mx-auto text-center text-white">
             <h1 className="text-5xl font-bold mb-6">Gestor Financeiro Pro</h1>
@@ -27,25 +27,25 @@ export default function Home() {
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-              <div className="bg-white/10 backdrop-blur p-6 rounded-lg">
+              <div className="bg-white/10 backdrop-blur p-6 rounded-lg border border-white/20">
                 <DollarSign className="w-12 h-12 mb-4 mx-auto" />
                 <h3 className="text-lg font-semibold mb-2">Gestão Financeira</h3>
                 <p className="text-sm opacity-90">Controle completo de receitas, despesas e dívidas</p>
               </div>
               
-              <div className="bg-white/10 backdrop-blur p-6 rounded-lg">
+              <div className="bg-white/10 backdrop-blur p-6 rounded-lg border border-white/20">
                 <TrendingUp className="w-12 h-12 mb-4 mx-auto" />
                 <h3 className="text-lg font-semibold mb-2">Dashboards em Tempo Real</h3>
                 <p className="text-sm opacity-90">Visualize sua saúde financeira com gráficos dinâmicos</p>
               </div>
               
-              <div className="bg-white/10 backdrop-blur p-6 rounded-lg">
+              <div className="bg-white/10 backdrop-blur p-6 rounded-lg border border-white/20">
                 <Users className="w-12 h-12 mb-4 mx-auto" />
                 <h3 className="text-lg font-semibold mb-2">Sistema de Afiliados</h3>
                 <p className="text-sm opacity-90">Ganhe comissões variáveis de 0-100%</p>
               </div>
               
-              <div className="bg-white/10 backdrop-blur p-6 rounded-lg">
+              <div className="bg-white/10 backdrop-blur p-6 rounded-lg border border-white/20">
                 <Zap className="w-12 h-12 mb-4 mx-auto" />
                 <h3 className="text-lg font-semibold mb-2">Master Afiliados</h3>
                 <p className="text-sm opacity-90">Lidere uma equipe e ganhe comissões de segundo nível</p>
@@ -53,7 +53,7 @@ export default function Home() {
             </div>
             
             <a href={getLoginUrl()}>
-              <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100">
+              <Button size="lg" className="bg-white text-green-600 hover:bg-gray-100 font-semibold">
                 Entrar Agora
               </Button>
             </a>

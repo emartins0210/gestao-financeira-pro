@@ -61,3 +61,11 @@
 - [ ] Publicar no Manus Space (gestorpro.manus.space)
 - [ ] Validar acesso e funcionalidades
 - [ ] Documentação para o usuário
+
+## Personalização Visual - Cores da Bandeira do Brasil
+- [x] Atualizar paleta de cores CSS com verde, azul e amarelo
+- [x] Aplicar verde como cor predominante
+- [x] Usar azul e amarelo para destaques e CTAs
+- [x] Atualizar componentes de cards e buttons
+- [x] Atualizar gradientes e backgrounds
+- [x] Testar contraste e acessibilidade
