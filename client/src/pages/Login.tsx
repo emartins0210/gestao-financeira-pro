@@ -158,12 +158,20 @@ export default function Login() {
         </Card>
 
         {/* Footer */}
-        <p className="text-center text-sm text-gray-600 mt-6">
-          Ao fazer login, você concorda com nossos{" "}
-          <a href="#" className="text-green-600 hover:text-green-700 font-medium">
-            Termos de Serviço
-          </a>
-        </p>
+        <div className="text-center space-y-2 mt-6">
+          <p className="text-sm text-gray-600">
+            Não tem conta?{" "}
+            <a href="/register" className="text-green-600 hover:text-green-700 font-semibold">
+              Registre-se
+            </a>
+          </p>
+          <p className="text-center text-xs text-gray-600">
+            Ao fazer login, você concorda com nossos{" "}
+            <a href="#" className="text-green-600 hover:text-green-700 font-medium">
+              Termos de Serviço
+            </a>
+          </p>
+        </div>
       </div>
     </div>
   );

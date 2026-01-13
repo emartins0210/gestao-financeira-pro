@@ -18,6 +18,7 @@ const LeadershipDashboard = lazy(() => import("./pages/LeadershipDashboard"));
 const PMEDashboard = lazy(() => import("./pages/PMEDashboard"));
 const Help = lazy(() => import("./pages/Help"));
 const PlanSelection = lazy(() => import("./pages/PlanSelection"));
+const Register = lazy(() => import("./pages/Register"));
 
 function LoadingFallback() {
   return (
@@ -31,6 +32,11 @@ function Router() {
   return (
     <Switch>
       <Route path={"/login"} component={Login} />
+      <Route path={"/register"}>
+        <Suspense fallback={<LoadingFallback />}>
+          <Register />
+        </Suspense>
+      </Route>
       <Route path={"\\"} component={Home} />
       <Route path={"/plans"}>
         <Suspense fallback={<LoadingFallback />}>

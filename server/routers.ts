@@ -20,6 +20,37 @@ const authRouter = router({
   logout: protectedProcedure.mutation(({ ctx }) => {
     return { success: true };
   }),
+
+  createUser: publicProcedure
+    .input(
+      z.object({
+        name: z.string().min(1),
+        email: z.string().email(),
+        password: z.string().min(6),
+      })
+    )
+    .mutation(async ({ input }) => {
+      const existingUser = await db.query.users.findFirst({
+        where: eq(users.email, input.email),
+      });
+
+      if (existingUser) {
+        throw new TRPCError({
+          code: "CONFLICT",
+          message: "Usuario ja existe com este email",
+        });
+      }
+
+      const result = await db.insert(users).values({
+        name: input.name,
+        email: input.email,
+        password: input.password,
+        userType: "pf",
+        role: "user",
+      });
+
+      return { userId: result.insertId, email: input.email };
+    }),
 });
 
 // Financial Router
