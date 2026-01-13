@@ -1,4 +1,4 @@
-import { eq, and, gte, lte, desc, sum } from "drizzle-orm";
+import { eq, and, gte, lte, desc, sum, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { 
   InsertUser, users, transactions, debts, vehicles, vehicleMaintenance,
@@ -486,4 +486,163 @@ export async function getBillingHistory(userId: number) {
   return db.select().from(billingHistory)
     .where(eq(billingHistory.userId, userId))
     .orderBy(desc(billingHistory.createdAt));
+}
+
+
+// ============ SPENDING GOALS ============
+
+export async function getSpendingGoals(userId: number, month: number, year: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(spendingGoals)
+    .where(and(
+      eq(spendingGoals.userId, userId),
+      eq(spendingGoals.currentMonth, month),
+      eq(spendingGoals.currentYear, year)
+    ));
+}
+
+export async function createSpendingGoal(data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(spendingGoals).values({
+    userId: data.userId,
+    category: data.category,
+    monthlyLimit: data.monthlyLimit,
+    currentMonth: data.currentMonth,
+    currentYear: data.currentYear,
+    alertThreshold: data.alertThreshold || 80,
+    status: "active",
+  });
+  
+  return result;
+}
+
+export async function updateSpendingGoalSpent(goalId: number, amount: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.update(spendingGoals)
+    .set({ currentSpent: sql`${spendingGoals.currentSpent} + ${amount}` })
+    .where(eq(spendingGoals.id, goalId));
+}
+
+export async function getSpendingAlerts(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(spendingAlerts)
+    .where(eq(spendingAlerts.userId, userId))
+    .orderBy(desc(spendingAlerts.createdAt));
+}
+
+export async function createSpendingAlert(data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.insert(spendingAlerts).values({
+    userId: data.userId,
+    goalId: data.goalId,
+    category: data.category,
+    percentageReached: data.percentageReached,
+    currentSpent: data.currentSpent,
+    monthlyLimit: data.monthlyLimit,
+    alertType: data.alertType,
+    sentVia: data.sentVia || "email",
+  });
+}
+
+export async function checkSpendingLimits(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const today = new Date();
+  const month = today.getMonth() + 1;
+  const year = today.getFullYear();
+
+  const goals = await getSpendingGoals(userId, month, year);
+  const alerts: any[] = [];
+
+  for (const goal of goals) {
+    const percentageUsed = (Number(goal.currentSpent) / Number(goal.monthlyLimit)) * 100;
+
+    if (percentageUsed >= 100) {
+      alerts.push({
+        type: "critical",
+        percentage: 100,
+        goal,
+      });
+    } else if (percentageUsed >= goal.alertThreshold) {
+      alerts.push({
+        type: "warning",
+        percentage: Math.round(percentageUsed),
+        goal,
+      });
+    }
+  }
+
+  return alerts;
+}
+
+// ============ FINANCIAL GOALS ============
+
+export async function getFinancialGoals(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(financialGoals)
+    .where(eq(financialGoals.userId, userId))
+    .orderBy(desc(financialGoals.priority));
+}
+
+export async function createFinancialGoal(data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.insert(financialGoals).values({
+    userId: data.userId,
+    name: data.name,
+    description: data.description,
+    type: data.type,
+    targetAmount: data.targetAmount,
+    category: data.category,
+    startDate: new Date(data.startDate),
+    targetDate: new Date(data.targetDate),
+    priority: data.priority || "medium",
+    status: "active",
+  });
+}
+
+export async function updateFinancialGoal(goalId: number, data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.update(financialGoals)
+    .set(data)
+    .where(eq(financialGoals.id, goalId));
+}
+
+export async function getGoalProgress(goalId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(goalProgress)
+    .where(eq(goalProgress.goalId, goalId))
+    .orderBy(desc(goalProgress.createdAt));
+}
+
+export async function recordGoalProgress(data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.insert(goalProgress).values({
+    goalId: data.goalId,
+    userId: data.userId,
+    previousAmount: data.previousAmount,
+    newAmount: data.newAmount,
+    changeAmount: data.changeAmount,
+    note: data.note,
+  });
 }

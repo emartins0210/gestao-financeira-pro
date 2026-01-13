@@ -8,6 +8,7 @@ import { invokeLLM } from "./_core/llm";
 import { storagePut } from "./storage";
 import Stripe from "stripe";
 import { plansRouter } from "./plans-router";
+import { spendingGoalsRouter } from "./spending-goals-router";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
 
@@ -355,9 +356,10 @@ const whatsappAutomationRouter = router({
     )
     .mutation(async ({ ctx, input }) => {
       try {
-        const affiliate = await db.query.affiliates.findFirst({
-          where: eq(affiliates.id, input.affiliateId),
-        });
+        const affiliateResult = await db.select().from(affiliates)
+          .where(eq(affiliates.id, input.affiliateId))
+          .limit(1);
+        const affiliate = affiliateResult[0];
 
         if (!affiliate) {
           throw new TRPCError({
@@ -423,6 +425,7 @@ export const appRouter = router({
   categories: categoriesRouter,
   whatsappAutomation: whatsappAutomationRouter,
   plans: plansRouter,
+  spendingGoals: spendingGoalsRouter,
 });
 
 export type AppRouter = typeof appRouter;

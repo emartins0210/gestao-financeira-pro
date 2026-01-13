@@ -1,4 +1,3 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
@@ -9,11 +8,11 @@ import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement
 import { Line, Bar, Doughnut } from "react-chartjs-2";
 import { AddTransactionDialog } from "@/components/AddTransactionDialog";
 import { UserTypeToggle } from "@/components/UserTypeToggle";
+import { SpendingLimitsCard } from "@/components/SpendingLimitsCard";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
 export default function Financial() {
   const [userType, setUserType] = useState<"pf" | "pme">("pme");
-  const { user } = useAuth();
   const { data: summary, isLoading } = trpc.financial.getSummary.useQuery();
   const { data: transactions } = trpc.financial.getTransactions.useQuery();
 
@@ -210,6 +209,11 @@ export default function Financial() {
               </div>
             </CardContent>
           </Card>
+        </div>
+
+        {/* Spending Limits */}
+        <div className="mb-8">
+          <SpendingLimitsCard />
         </div>
 
         {/* Transactions */}
