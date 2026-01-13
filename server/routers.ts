@@ -25,6 +25,7 @@ import { costCentersRouter } from "./cost-centers-router";
 import { whatsappAudioRouter } from "./whatsapp-audio-router";
 import { notificationsRouter } from "./notifications-router";
 import { bankStatementRouter } from "./bank-statement-router";
+import { dailyTipsRouter } from "./daily-tips-router";
 import { COOKIE_NAME } from "../shared/const";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
@@ -466,6 +467,7 @@ export const appRouter = router({
   costCenters: costCentersRouter,
   notifications: notificationsRouter,
   bankStatements: bankStatementRouter,
+  dailyTips: dailyTipsRouter,
 });
 
 export type AppRouter = typeof appRouter;
