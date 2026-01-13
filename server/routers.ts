@@ -1,11 +1,14 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router } from "./_core/trpc";
+import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
+import { z } from "zod";
+import * as db from "./db";
+import { encryptData, decryptData } from "./crypto";
 
 export const appRouter = router({
-    // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
   system: systemRouter,
+  
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
@@ -17,12 +20,246 @@ export const appRouter = router({
     }),
   }),
 
-  // TODO: add feature routers here, e.g.
-  // todo: router({
-  //   list: protectedProcedure.query(({ ctx }) =>
-  //     db.getUserTodos(ctx.user.id)
-  //   ),
-  // }),
+  // ============ FINANCIAL DASHBOARD ============
+  
+  financial: router({
+    getSummary: protectedProcedure.query(async ({ ctx }) => {
+      const summary = await db.getFinancialSummary(ctx.user.id);
+      const income = Number(summary.totalIncome) || 0;
+      const expense = Number(summary.totalExpense) || 0;
+      return {
+        totalIncome: income,
+        totalExpense: expense,
+        balance: income - expense,
+      };
+    }),
+
+    getTransactions: protectedProcedure.query(async ({ ctx }) => {
+      const transactions = await db.getTransactionsByUser(ctx.user.id);
+      return transactions.map(t => ({
+        ...t,
+        amount: Number(t.amount),
+      }));
+    }),
+
+    createTransaction: protectedProcedure
+      .input(z.object({
+        type: z.enum(["income", "expense", "transfer"]),
+        category: z.string(),
+        description: z.string().optional(),
+        amount: z.number().positive(),
+        date: z.string(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        return db.createTransaction(ctx.user.id, input);
+      }),
+  }),
+
+  // ============ DEBT MANAGEMENT ============
+  
+  debts: router({
+    getDebts: protectedProcedure.query(async ({ ctx }) => {
+      const debts = await db.getDebtsByUser(ctx.user.id);
+      return debts.map(d => ({
+        ...d,
+        originalAmount: Number(d.originalAmount),
+        remainingAmount: Number(d.remainingAmount),
+        interestRate: Number(d.interestRate),
+      }));
+    }),
+
+    createDebt: protectedProcedure
+      .input(z.object({
+        creditor: z.string(),
+        originalAmount: z.number().positive(),
+        remainingAmount: z.number().positive(),
+        interestRate: z.number().optional(),
+        dueDate: z.string(),
+        installments: z.number().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        return db.createDebt(ctx.user.id, input);
+      }),
+  }),
+
+  // ============ VEHICLE MANAGEMENT ============
+  
+  vehicles: router({
+    getVehicles: protectedProcedure.query(async ({ ctx }) => {
+      const vehicles = await db.getVehiclesByUser(ctx.user.id);
+      return vehicles.map(v => ({
+        ...v,
+        purchasePrice: v.purchasePrice ? Number(v.purchasePrice) : null,
+        currentValue: v.currentValue ? Number(v.currentValue) : null,
+      }));
+    }),
+
+    createVehicle: protectedProcedure
+      .input(z.object({
+        brand: z.string(),
+        model: z.string(),
+        year: z.number(),
+        licensePlate: z.string(),
+        purchasePrice: z.number().optional(),
+        currentValue: z.number().optional(),
+        mileage: z.number().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        return db.createVehicle(ctx.user.id, input);
+      }),
+
+    addMaintenance: protectedProcedure
+      .input(z.object({
+        vehicleId: z.number(),
+        type: z.string(),
+        description: z.string().optional(),
+        cost: z.number().positive(),
+        date: z.string(),
+        mileage: z.number().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        return db.addVehicleMaintenance(input.vehicleId, input);
+      }),
+  }),
+
+  // ============ AFFILIATE SYSTEM ============
+  
+  affiliates: router({
+    getMyAffiliate: protectedProcedure.query(async ({ ctx }) => {
+      return db.getAffiliateByUserId(ctx.user.id);
+    }),
+
+    createAffiliate: protectedProcedure
+      .input(z.object({
+        commissionRate: z.number().min(0).max(100),
+        masterAffiliateId: z.number().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        return db.createAffiliate(ctx.user.id, input);
+      }),
+
+    getStats: protectedProcedure.query(async ({ ctx }) => {
+      const affiliate = await db.getAffiliateByUserId(ctx.user.id);
+      if (!affiliate) {
+        return null;
+      }
+      
+      const clicks = await db.getAffiliateClicksByAffiliateId(affiliate.id);
+      const sales = await db.getAffiliateSalesByAffiliateId(affiliate.id);
+      
+      return {
+        affiliateCode: affiliate.affiliateCode,
+        commissionRate: Number(affiliate.commissionRate),
+        totalClicks: clicks.length,
+        totalSales: Number(affiliate.totalSales),
+        totalCommission: Number(affiliate.totalCommission),
+        status: affiliate.status,
+      };
+    }),
+
+    recordClick: publicProcedure
+      .input(z.object({
+        affiliateCode: z.string(),
+        ipAddress: z.string().optional(),
+        userAgent: z.string().optional(),
+        referrer: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const affiliate = await db.getAffiliateByCode(input.affiliateCode);
+        if (!affiliate) {
+          throw new Error("Affiliate not found");
+        }
+        
+        return db.recordAffiliateClick(affiliate.id, input);
+      }),
+
+    recordSale: publicProcedure
+      .input(z.object({
+        affiliateCode: z.string(),
+        saleAmount: z.number().positive(),
+        clickId: z.number().optional(),
+        cupomCode: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const affiliate = await db.getAffiliateByCode(input.affiliateCode);
+        if (!affiliate) {
+          throw new Error("Affiliate not found");
+        }
+        
+        return db.recordAffiliateSale({
+          affiliateId: affiliate.id,
+          saleAmount: input.saleAmount,
+          clickId: input.clickId,
+          cupomCode: input.cupomCode,
+        });
+      }),
+  }),
+
+  // ============ MASTER AFFILIATES ============
+  
+  masterAffiliates: router({
+    getMyMasterAffiliate: protectedProcedure.query(async ({ ctx }) => {
+      return db.getMasterAffiliateByUserId(ctx.user.id);
+    }),
+
+    createMasterAffiliate: protectedProcedure
+      .input(z.object({
+        region: z.string(),
+        overridingCommissionRate: z.number().min(0).max(100),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        return db.createMasterAffiliate(ctx.user.id, input);
+      }),
+
+    getTeamStats: protectedProcedure.query(async ({ ctx }) => {
+      const master = await db.getMasterAffiliateByUserId(ctx.user.id);
+      if (!master) {
+        return null;
+      }
+      
+      return {
+        region: master.region,
+        overridingCommissionRate: Number(master.overridingCommissionRate),
+        teamSize: master.teamSize,
+        totalTeamSales: Number(master.totalTeamSales),
+        totalOverridingCommission: Number(master.totalOverridingCommission),
+        status: master.status,
+      };
+    }),
+  }),
+
+  // ============ COUPONS ============
+  
+  coupons: router({
+    getMyCoupons: protectedProcedure.query(async ({ ctx }) => {
+      const affiliate = await db.getAffiliateByUserId(ctx.user.id);
+      if (!affiliate) {
+        return [];
+      }
+      
+      const coupons = await db.getCouponsByAffiliateId(affiliate.id);
+      return coupons.map(c => ({
+        ...c,
+        discountPercentage: Number(c.discountPercentage),
+      }));
+    }),
+
+    createCoupon: protectedProcedure
+      .input(z.object({
+        discountPercentage: z.number().min(0).max(100),
+        maxUses: z.number().optional(),
+        expiresAt: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const affiliate = await db.getAffiliateByUserId(ctx.user.id);
+        if (!affiliate) {
+          throw new Error("User is not an affiliate");
+        }
+        
+        const result = await db.createCoupon(affiliate.id, input);
+        return result;
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

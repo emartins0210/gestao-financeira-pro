@@ -1,7 +1,11 @@
-import { eq } from "drizzle-orm";
+import { eq, and, gte, lte, desc, sum } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { 
+  InsertUser, users, transactions, debts, vehicles, vehicleMaintenance,
+  affiliates, masterAffiliates, affiliateClicks, affiliateSales, coupons
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
+import { encryptData, decryptData } from "./crypto";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -89,4 +93,295 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// ============ TRANSACTIONS ============
+
+export async function createTransaction(userId: number, data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(transactions).values({
+    userId,
+    type: data.type,
+    category: data.category,
+    description: data.description,
+    amount: data.amount,
+    date: new Date(data.date),
+    status: data.status || "completed",
+  });
+  
+  return result;
+}
+
+export async function getTransactionsByUser(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(transactions)
+    .where(eq(transactions.userId, userId))
+    .orderBy(desc(transactions.date));
+}
+
+export async function getFinancialSummary(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const incomeResult = await db.select({ total: sum(transactions.amount) })
+    .from(transactions)
+    .where(and(
+      eq(transactions.userId, userId),
+      eq(transactions.type, "income")
+    ));
+  
+  const expenseResult = await db.select({ total: sum(transactions.amount) })
+    .from(transactions)
+    .where(and(
+      eq(transactions.userId, userId),
+      eq(transactions.type, "expense")
+    ));
+  
+  return {
+    totalIncome: incomeResult[0]?.total || 0,
+    totalExpense: expenseResult[0]?.total || 0,
+  };
+}
+
+// ============ DEBTS ============
+
+export async function createDebt(userId: number, data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.insert(debts).values({
+    userId,
+    creditor: data.creditor,
+    originalAmount: data.originalAmount,
+    remainingAmount: data.remainingAmount,
+    interestRate: data.interestRate || 0,
+    dueDate: new Date(data.dueDate),
+    status: data.status || "active",
+    installments: data.installments || 1,
+  });
+}
+
+export async function getDebtsByUser(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(debts)
+    .where(eq(debts.userId, userId))
+    .orderBy(desc(debts.dueDate));
+}
+
+// ============ VEHICLES ============
+
+export async function createVehicle(userId: number, data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.insert(vehicles).values({
+    userId,
+    brand: data.brand,
+    model: data.model,
+    year: data.year,
+    licensePlate: data.licensePlate,
+    purchasePrice: data.purchasePrice,
+    currentValue: data.currentValue,
+    mileage: data.mileage || 0,
+  });
+}
+
+export async function getVehiclesByUser(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(vehicles)
+    .where(eq(vehicles.userId, userId));
+}
+
+export async function addVehicleMaintenance(vehicleId: number, data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.insert(vehicleMaintenance).values({
+    vehicleId,
+    type: data.type,
+    description: data.description,
+    cost: data.cost,
+    date: new Date(data.date),
+    mileage: data.mileage,
+  });
+}
+
+// ============ AFFILIATES ============
+
+export async function createAffiliate(userId: number, data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const { generateAffiliateCode } = await import("./crypto");
+  
+  return db.insert(affiliates).values({
+    userId,
+    masterAffiliateId: data.masterAffiliateId,
+    commissionRate: data.commissionRate,
+    affiliateCode: generateAffiliateCode(),
+    status: "active",
+  });
+}
+
+export async function getAffiliateByCode(affiliateCode: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.select().from(affiliates)
+    .where(eq(affiliates.affiliateCode, affiliateCode))
+    .limit(1);
+  
+  return result[0];
+}
+
+export async function getAffiliateByUserId(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.select().from(affiliates)
+    .where(eq(affiliates.userId, userId))
+    .limit(1);
+  
+  return result[0];
+}
+
+// ============ MASTER AFFILIATES ============
+
+export async function createMasterAffiliate(userId: number, data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.insert(masterAffiliates).values({
+    userId,
+    region: data.region,
+    overridingCommissionRate: data.overridingCommissionRate,
+    status: "active",
+  });
+}
+
+export async function getMasterAffiliateByUserId(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.select().from(masterAffiliates)
+    .where(eq(masterAffiliates.userId, userId))
+    .limit(1);
+  
+  return result[0];
+}
+
+// ============ AFFILIATE CLICKS ============
+
+export async function recordAffiliateClick(affiliateId: number, data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const { generateCookieId } = await import("./crypto");
+  const expiresAt = new Date();
+  expiresAt.setDate(expiresAt.getDate() + 90); // 90 days
+  
+  return db.insert(affiliateClicks).values({
+    affiliateId,
+    cookieId: generateCookieId(),
+    ipAddress: data.ipAddress,
+    userAgent: data.userAgent,
+    referrer: data.referrer,
+    expiresAt,
+  });
+}
+
+export async function getAffiliateClicksByAffiliateId(affiliateId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(affiliateClicks)
+    .where(eq(affiliateClicks.affiliateId, affiliateId))
+    .orderBy(desc(affiliateClicks.createdAt));
+}
+
+// ============ AFFILIATE SALES ============
+
+export async function recordAffiliateSale(data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const { calculateCommission, calculateOverridingCommission } = await import("./crypto");
+  
+  const affiliate = await db.select().from(affiliates)
+    .where(eq(affiliates.id, data.affiliateId as number))
+    .limit(1);
+  
+  if (!affiliate[0]) throw new Error("Affiliate not found");
+  
+  const affiliateCommission = calculateCommission(
+    parseFloat(data.saleAmount), 
+    parseFloat(affiliate[0].commissionRate)
+  );
+  let masterCommission = 0;
+  
+  if (affiliate[0].masterAffiliateId) {
+    const master = await db.select().from(masterAffiliates)
+      .where(eq(masterAffiliates.id, affiliate[0].masterAffiliateId))
+      .limit(1);
+    
+    if (master[0]) {
+      masterCommission = calculateOverridingCommission(
+        parseFloat(data.saleAmount), 
+        parseFloat(master[0].overridingCommissionRate)
+      );
+    }
+  }
+  
+  return db.insert(affiliateSales).values({
+    affiliateId: data.affiliateId as number,
+    masterAffiliateId: affiliate[0].masterAffiliateId || undefined,
+    clickId: data.clickId as number | undefined,
+    saleAmount: data.saleAmount,
+    affiliateCommission: affiliateCommission.toString(),
+    masterCommission: masterCommission.toString(),
+    cupomCode: data.cupomCode,
+    status: "pending",
+  });
+}
+
+export async function getAffiliateSalesByAffiliateId(affiliateId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(affiliateSales)
+    .where(eq(affiliateSales.affiliateId, affiliateId))
+    .orderBy(desc(affiliateSales.createdAt));
+}
+
+// ============ COUPONS ============
+
+export async function createCoupon(affiliateId: number, data: any) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const { generateCouponCode } = await import("./crypto");
+  
+  return db.insert(coupons).values({
+    affiliateId,
+    code: generateCouponCode(),
+    discountPercentage: data.discountPercentage,
+    maxUses: data.maxUses || undefined,
+    expiresAt: data.expiresAt ? new Date(data.expiresAt) : undefined,
+    status: "active",
+  });
+}
+
+export async function getCouponsByAffiliateId(affiliateId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return db.select().from(coupons)
+    .where(eq(coupons.affiliateId, affiliateId))
+    .orderBy(desc(coupons.createdAt));
+}

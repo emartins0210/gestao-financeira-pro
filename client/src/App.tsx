@@ -5,12 +5,46 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import { Suspense, lazy } from "react";
+import { Loader2 } from "lucide-react";
+
+const Financial = lazy(() => import("./pages/Financial"));
+const Debts = lazy(() => import("./pages/Debts"));
+const Vehicles = lazy(() => import("./pages/Vehicles"));
+const Affiliates = lazy(() => import("./pages/Affiliates"));
+
+function LoadingFallback() {
+  return (
+    <div className="min-h-screen flex items-center justify-center">
+      <Loader2 className="animate-spin w-8 h-8" />
+    </div>
+  );
+}
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
+      <Route path={"\\"} component={Home} />
+      <Route path={"/financial"}>
+        <Suspense fallback={<LoadingFallback />}>
+          <Financial />
+        </Suspense>
+      </Route>
+      <Route path={"/debts"}>
+        <Suspense fallback={<LoadingFallback />}>
+          <Debts />
+        </Suspense>
+      </Route>
+      <Route path={"/vehicles"}>
+        <Suspense fallback={<LoadingFallback />}>
+          <Vehicles />
+        </Suspense>
+      </Route>
+      <Route path={"/affiliates"}>
+        <Suspense fallback={<LoadingFallback />}>
+          <Affiliates />
+        </Suspense>
+      </Route>
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -28,7 +62,6 @@ function App() {
     <ErrorBoundary>
       <ThemeProvider
         defaultTheme="light"
-        // switchable
       >
         <TooltipProvider>
           <Toaster />

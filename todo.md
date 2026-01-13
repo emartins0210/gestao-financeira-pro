@@ -1,0 +1,63 @@
+# Gestor Financeiro Pro - TODO
+
+## Banco de Dados e Segurança
+- [x] Estruturar schema MySQL com tabelas de usuários, transações, dívidas, veículos
+- [x] Implementar criptografia AES-256 para dados sensíveis
+- [x] Criar tabelas de afiliados, master afiliados, cliques e vendas
+- [x] Configurar índices e constraints no banco de dados
+
+## Autenticação e Autorização
+- [x] Implementar sistema de roles (admin/user/master_affiliate)
+- [x] Criar middleware de proteção de rotas
+- [x] Implementar logout com limpeza de sessão
+- [ ] Adicionar testes unitários para autenticação
+
+## Dashboards Financeiros
+- [x] Dashboard PF (Pessoa Física) com termômetro de saúde financeira
+- [ ] Dashboard PME com DRE (Demonstrativo de Resultados)
+- [x] Implementar fluxo de caixa em tempo real
+- [ ] Adicionar gráficos e visualizações de dados
+
+## Gestão de Dívidas e Veículos
+- [x] Módulo de gestão de dívidas com rastreamento de parcelas
+- [x] Sistema de status de pagamento
+- [x] Módulo de gestão de veículos com controle de custos
+- [x] Rastreamento de manutenções de veículos
+
+## Sistema de Afiliados
+- [x] Criar portal de afiliados com painel de estatísticas
+- [x] Implementar sistema de comissões variáveis (0-100%)
+- [x] Rastreamento de cliques via cookies (90 dias)
+- [x] Geração de cupons de desconto personalizados
+- [x] Endpoints de API para rastreamento de cliques
+- [x] Cálculo automático de comissões em tempo real
+
+## Master Afiliados
+- [x] Sistema de Master Afiliados (Gestores Regionais)
+- [x] Comissão de segundo nível (overriding)
+- [ ] Painel de liderança para visualizar desempenho da equipe
+- [ ] Autonomia regional para gestores
+
+## Landing Page e Expansão Regional
+- [ ] Criar página de expansão regional
+- [ ] Apresentação profissional do modelo de negócio
+- [ ] Formulário de recrutamento de Gestores Regionais
+- [ ] Design responsivo e otimizado para conversão
+
+## API e Integrações
+- [x] Endpoints para rastreamento de cliques de afiliados
+- [x] Endpoints para registro de vendas com cálculo de comissões
+- [x] Geração de links/cupons personalizados
+- [ ] Webhook para sincronização de dados
+
+## Testes e Qualidade
+- [x] Testes unitários para autenticação
+- [ ] Testes de integração para afiliados
+- [ ] Testes de cálculo de comissões
+- [ ] Testes de criptografia AES-256
+
+## Publicação e Deployment
+- [ ] Criar checkpoint final
+- [ ] Publicar no Manus Space (gestorpro.manus.space)
+- [ ] Validar acesso e funcionalidades
+- [ ] Documentação para o usuário
