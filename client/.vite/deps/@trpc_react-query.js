@@ -43,7 +43,7 @@ import {
   unstable_httpSubscriptionLink,
   unstable_localLink,
   wsLink
-} from "./chunk-G63FMIRV.js";
+} from "./chunk-URG6B4IB.js";
 import {
   require_jsx_runtime
 } from "./chunk-CIZJCDOP.js";

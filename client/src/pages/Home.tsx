@@ -100,18 +100,18 @@ export default function Home() {
             </div>
 
             {/* Stats Section */}
-            <div className="grid grid-cols-3 gap-4 mb-12">
-              <div className="bg-white rounded-lg p-6 border border-gray-200 text-center">
-                <p className="text-3xl font-bold text-green-600">100%</p>
-                <p className="text-sm text-gray-600 mt-2">Seguro e Criptografado</p>
+            <div className="grid grid-cols-3 gap-4 mb-16 py-8">
+              <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-8 border-2 border-green-200 text-center hover:shadow-lg transition-all duration-300">
+                <p className="text-4xl font-bold text-green-700">100%</p>
+                <p className="text-sm text-gray-700 mt-3 font-medium">Seguro e Criptografado</p>
               </div>
-              <div className="bg-white rounded-lg p-6 border border-gray-200 text-center">
-                <p className="text-3xl font-bold text-blue-600">24/7</p>
-                <p className="text-sm text-gray-600 mt-2">Disponível Sempre</p>
+              <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-8 border-2 border-blue-200 text-center hover:shadow-lg transition-all duration-300">
+                <p className="text-4xl font-bold text-blue-700">24/7</p>
+                <p className="text-sm text-gray-700 mt-3 font-medium">Disponível Sempre</p>
               </div>
-              <div className="bg-white rounded-lg p-6 border border-gray-200 text-center">
-                <p className="text-3xl font-bold text-yellow-600">∞</p>
-                <p className="text-sm text-gray-600 mt-2">Ganhos Ilimitados</p>
+              <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-lg p-8 border-2 border-yellow-200 text-center hover:shadow-lg transition-all duration-300">
+                <p className="text-4xl font-bold text-yellow-700">∞</p>
+                <p className="text-sm text-gray-700 mt-3 font-medium">Ganhos Ilimitados</p>
               </div>
             </div>
 
@@ -142,7 +142,7 @@ export default function Home() {
         </div>
 
         {/* Quick Access Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 py-8">
           {/* Dashboard Card */}
           <Link href="/financial">
             <Card className="group cursor-pointer border-2 border-green-200 hover:border-green-500 hover:shadow-lg transition-all duration-300 h-full">
@@ -233,10 +233,10 @@ export default function Home() {
         </div>
 
         {/* Getting Started Section */}
-        <Card className="border-2 border-gray-200">
+        <Card className="border-2 border-green-200 bg-gradient-to-br from-green-50 to-white">
           <CardHeader>
-            <CardTitle className="text-2xl">🚀 Começar</CardTitle>
-            <CardDescription>Escolha por onde começar a usar o Gestor Financeiro Pro</CardDescription>
+            <CardTitle className="text-2xl text-gray-900">🚀 Começar</CardTitle>
+            <CardDescription className="text-gray-700 text-base">Escolha por onde começar a usar o Gestor Financeiro Pro</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

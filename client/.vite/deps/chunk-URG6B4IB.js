@@ -3940,11 +3940,11 @@ function unstable_localLink(opts) {
 var experimental_localLink = unstable_localLink;
 
 export {
-  splitLink,
   isObject,
   isAsyncIterable,
   createRecursiveProxy,
   createFlatProxy,
+  splitLink,
   isTRPCClientError,
   TRPCClientError,
   getFetch,
@@ -3993,4 +3993,4 @@ export {
   * Released under the MIT License.
   *)
 */
-//# sourceMappingURL=chunk-G63FMIRV.js.map
+//# sourceMappingURL=chunk-URG6B4IB.js.map
