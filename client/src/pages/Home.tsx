@@ -1,12 +1,16 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, TrendingUp, Users, DollarSign, Zap, ArrowRight, BarChart3, BookOpen } from "lucide-react";
 import { getLoginUrl } from "@/const";
 import { Link } from "wouter";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { LanguageSelectorCompact } from "@/components/LanguageSelector";
+import { useState } from "react";
+import type { Language } from "@/components/LanguageSelector";
 
 export default function Home() {
   const { user, loading, isAuthenticated } = useAuth();
+  const [language, setLanguage] = useState<Language>("pt");
 
   if (loading) {
     return (
@@ -22,7 +26,13 @@ export default function Home() {
         {/* Header com Bandeira */}
         <div className="bg-gradient-to-r from-green-600 via-yellow-400 to-blue-600 h-1"></div>
         
-        <div className="container mx-auto px-4 py-20">
+        <div className="container mx-auto px-4 py-8">
+          <div className="flex justify-end mb-4">
+            <LanguageSelectorCompact onSelect={setLanguage} currentLanguage={language} />
+          </div>
+        </div>
+        
+        <div className="container mx-auto px-4 py-12">
           <div className="max-w-3xl mx-auto">
             {/* Hero Section */}
             <div className="text-center mb-16">

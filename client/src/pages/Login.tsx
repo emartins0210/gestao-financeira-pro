@@ -6,10 +6,13 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { Mail, MessageCircle, LogIn } from "lucide-react";
 import { SocialLoginButtons } from "@/components/SocialLoginButtons";
+import { LanguageSelectorCompact } from "@/components/LanguageSelector";
+import type { Language } from "@/components/LanguageSelector";
 
 export default function Login() {
   const [, setLocation] = useLocation();
   const [email, setEmail] = useState("");
+  const [language, setLanguage] = useState<Language>("pt");
   const [loading, setLoading] = useState(false);
 
   const handleGoogleSuccess = async (credentialResponse: any) => {
@@ -37,6 +40,11 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-yellow-50 flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Language Selector - Top Left */}
+      <div className="absolute top-8 left-8 z-20">
+        <LanguageSelectorCompact onSelect={setLanguage} currentLanguage={language} />
+      </div>
+
       {/* Brazilian Flag SVG - Top Right Corner */}
       <div className="absolute top-8 right-8 opacity-20 hover:opacity-40 transition-opacity">
         <svg width="120" height="80" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">

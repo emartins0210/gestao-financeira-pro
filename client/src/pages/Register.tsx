@@ -6,9 +6,12 @@ import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { Mail, Lock, User, CheckCircle2, AlertCircle, ArrowRight } from "lucide-react";
+import { LanguageSelectorCompact } from "@/components/LanguageSelector";
+import type { Language } from "@/components/LanguageSelector";
 
 export default function Register() {
   const [, setLocation] = useLocation();
+  const [language, setLanguage] = useState<Language>("pt");
   const [step, setStep] = useState<"register" | "plan-selection">("register");
   const [formData, setFormData] = useState({
     name: "",
@@ -112,6 +115,11 @@ export default function Register() {
   if (step === "plan-selection") {
     return (
       <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 flex items-center justify-center p-4">
+        {/* Language Selector - Top Left */}
+        <div className="absolute top-8 left-8 z-20">
+          <LanguageSelectorCompact onSelect={setLanguage} currentLanguage={language} />
+        </div>
+
         {/* Header com Bandeira */}
         <div className="absolute top-0 left-0 right-0 bg-gradient-to-r from-green-600 via-yellow-400 to-blue-600 h-1"></div>
 
