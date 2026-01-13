@@ -25,6 +25,7 @@ import { CommissionsCard } from "@/components/CommissionsCard";
 import CommercialAnalysisDashboard from "@/components/CommercialAnalysisDashboard";
 import AdvancedAnalyticsDashboard from "@/components/AdvancedAnalyticsDashboard";
 import { CostCentersCard } from "@/components/CostCentersCard";
+import { ManualBankAccounts } from "@/components/ManualBankAccounts";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
 export default function Financial() {
@@ -244,6 +245,12 @@ export default function Financial() {
 
         <div className="mb-8">
           <BankAccountsCard />
+        </div>
+
+        {/* Gestão Manual de Contas Bancárias */}
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">Gestão Manual de Contas</h2>
+          <ManualBankAccounts />
         </div>
 
         <div className="mb-8">

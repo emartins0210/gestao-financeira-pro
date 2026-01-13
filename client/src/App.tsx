@@ -19,6 +19,7 @@ const PMEDashboard = lazy(() => import("./pages/PMEDashboard"));
 const Help = lazy(() => import("./pages/Help"));
 const PlanSelection = lazy(() => import("./pages/PlanSelection"));
 const Register = lazy(() => import("./pages/Register"));
+const LearningCenter = lazy(() => import("./pages/LearningCenter"));
 
 function LoadingFallback() {
   return (
@@ -81,6 +82,11 @@ function Router() {
       <Route path={"/help"}>
         <Suspense fallback={<LoadingFallback />}>
           <Help />
+        </Suspense>
+      </Route>
+      <Route path={"/learning-center"}>
+        <Suspense fallback={<LoadingFallback />}>
+          <LearningCenter />
         </Suspense>
       </Route>
       <Route path={"/404"} component={NotFound} />
