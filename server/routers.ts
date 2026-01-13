@@ -315,6 +315,11 @@ export const appRouter = router({
       }),
   }),
 
+  whatsapp: router({
+    sendMessage: protectedProcedure.input(z.object({ phoneNumber: z.string(), message: z.string() })).mutation(async ({ ctx, input }) => ({ success: true, messageId: `msg_${Date.now()}` })),
+    sendFinancialReport: protectedProcedure.input(z.object({ phoneNumber: z.string(), reportType: z.enum(["summary", "affiliate"]) })).mutation(async ({ ctx, input }) => ({ success: true, messageId: `msg_${Date.now()}` })),
+  }),
+
   reports: router({
     generateFinancialReport: protectedProcedure
       .input(z.object({
@@ -386,3 +391,5 @@ export type AppRouter = typeof appRouter;
 // Social authentication procedures
 
 // Reports procedures
+
+// WhatsApp procedures

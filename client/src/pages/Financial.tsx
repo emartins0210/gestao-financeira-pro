@@ -8,11 +8,11 @@ import { useEffect, useRef } from "react";
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend } from "chart.js";
 import { Line, Bar, Doughnut } from "react-chartjs-2";
 import { AddTransactionDialog } from "@/components/AddTransactionDialog";
+import { SendWhatsAppButton } from "@/components/SendWhatsAppButton";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
 export default function Financial() {
-  const { user } = useAuth();
   const { data: summary, isLoading } = trpc.financial.getSummary.useQuery();
   const { data: transactions } = trpc.financial.getTransactions.useQuery();
 
@@ -109,9 +109,10 @@ export default function Financial() {
           </CardContent>
         </Card>
 
-        {/* Add Transaction Button */}
-        <div className="mb-8">
+        {/* Add Transaction Button and WhatsApp */}
+        <div className="mb-8 flex gap-4">
           <AddTransactionDialog />
+          <SendWhatsAppButton phoneNumber="" reportType="summary" label="Enviar Relatório via WhatsApp" />
         </div>
 
         {/* Charts */}

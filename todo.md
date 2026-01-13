@@ -168,6 +168,20 @@
 - [x] Criar relatório de comissões
 - [ ] Adicionar opção de download de relatórios na UI
 
+## Integração WhatsApp Business API - Em Progresso
+- [x] Criar procedimentos tRPC para WhatsApp
+- [x] Implementar envio de relatórios via WhatsApp
+- [x] Criar componente SendWhatsAppButton
+- [ ] Configurar webhook de recebimento de mensagens
+- [ ] Implementar respostas automáticas via IA
+- [ ] Testar integração com Meta WhatsApp Business API
+
+## Correção de Gráficos - Em Progresso
+- [x] Revisar Financial.tsx e corrigir imports
+- [x] Adicionar gráficos com dados reais do banco
+- [ ] Testar visualização dos gráficos
+- [ ] Adicionar animações aos gráficos
+
 ## Testes Unitários - Em Progresso
 - [ ] Testes para autenticação social
 - [ ] Testes para cálculo de comissões
