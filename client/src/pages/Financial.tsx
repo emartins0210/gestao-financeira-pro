@@ -22,6 +22,7 @@ import { DREGerencial } from "@/components/DREGerencial";
 import { QuotesCard } from "@/components/QuotesCard";
 import { OrdersCard } from "@/components/OrdersCard";
 import { CommissionsCard } from "@/components/CommissionsCard";
+import { CommercialAnalysisDashboard } from "@/components/CommercialAnalysisDashboard";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
 export default function Financial() {
@@ -274,6 +275,11 @@ export default function Financial() {
             {/* DRE Gerencial */}
             <div className="mb-8">
               <DREGerencial />
+            </div>
+
+            {/* Análise Comercial */}
+            <div className="mb-8">
+              <CommercialAnalysisDashboard />
             </div>
 
             {/* Gestão Comercial - Fase 6 */}
