@@ -386,3 +386,5 @@ export type AppRouter = typeof appRouter;
 // Social authentication procedures
 
 // Reports procedures
+
+// Categories procedures with AI

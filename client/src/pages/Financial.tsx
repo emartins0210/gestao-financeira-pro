@@ -4,14 +4,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { trpc } from "@/lib/trpc";
 import { Loader2, TrendingUp, TrendingDown, DollarSign } from "lucide-react";
 import { Link } from "wouter";
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend } from "chart.js";
 import { Line, Bar, Doughnut } from "react-chartjs-2";
 import { AddTransactionDialog } from "@/components/AddTransactionDialog";
-
+import { UserTypeToggle } from "@/components/UserTypeToggle";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
 export default function Financial() {
+  const [userType, setUserType] = useState<"pf" | "pme">("pme");
   const { user } = useAuth();
   const { data: summary, isLoading } = trpc.financial.getSummary.useQuery();
   const { data: transactions } = trpc.financial.getTransactions.useQuery();
@@ -108,6 +109,9 @@ export default function Financial() {
             </div>
           </CardContent>
         </Card>
+
+        {/* User Type Toggle */}
+        <UserTypeToggle onTypeChange={setUserType} defaultType="pme" />
 
         {/* Add Transaction Button */}
         <div className="mb-8">
