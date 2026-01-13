@@ -26,6 +26,7 @@ import { whatsappAudioRouter } from "./whatsapp-audio-router";
 import { notificationsRouter } from "./notifications-router";
 import { bankStatementRouter } from "./bank-statement-router";
 import { dailyTipsRouter } from "./daily-tips-router";
+import { dailyTipsAnalyticsRouter } from "./daily-tips-analytics-router";
 import { COOKIE_NAME } from "../shared/const";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
@@ -468,6 +469,7 @@ export const appRouter = router({
   notifications: notificationsRouter,
   bankStatements: bankStatementRouter,
   dailyTips: dailyTipsRouter,
+  dailyTipsAnalytics: dailyTipsAnalyticsRouter,
 });
 
 export type AppRouter = typeof appRouter;
