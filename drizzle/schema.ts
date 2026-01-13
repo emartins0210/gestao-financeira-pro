@@ -31,7 +31,7 @@ export type InsertUser = typeof users.$inferInsert;
 export const transactions = mysqlTable("transactions", {
   id: int("id").autoincrement().primaryKey(),
   userId: int("userId").notNull(),
-  type: mysqlEnum("type", ["income", "expense", "transfer"]).notNull(),
+  type: mysqlEnum("type", ["income", "expense", "transfer"]).notNull().default("income"),
   category: varchar("category", { length: 100 }).notNull(),
   description: text("description"),
   amount: decimal("amount", { precision: 12, scale: 2 }).notNull(),
