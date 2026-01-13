@@ -27,6 +27,7 @@ import { notificationsRouter } from "./notifications-router";
 import { bankStatementRouter } from "./bank-statement-router";
 import { dailyTipsRouter } from "./daily-tips-router";
 import { dailyTipsAnalyticsRouter } from "./daily-tips-analytics-router";
+import { dailyTipsI18nRouter } from "./daily-tips-i18n-router";
 import { COOKIE_NAME } from "../shared/const";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
@@ -470,6 +471,7 @@ export const appRouter = router({
   bankStatements: bankStatementRouter,
   dailyTips: dailyTipsRouter,
   dailyTipsAnalytics: dailyTipsAnalyticsRouter,
+  dailyTipsI18n: dailyTipsI18nRouter,
 });
 
 export type AppRouter = typeof appRouter;
