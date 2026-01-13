@@ -153,6 +153,35 @@ export default function LearningCenter() {
               </div>
             ) : (
               <div className="space-y-4">
+                {/* Livro do Áleff */}
+                <Card className="hover:shadow-lg transition-shadow border-2 border-green-500 bg-gradient-to-r from-green-50 to-white">
+                  <CardContent className="pt-6">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className="p-3 bg-green-100 rounded-lg">
+                          <BookOpen className="w-6 h-6 text-green-600" />
+                        </div>
+                        <div>
+                          <h3 className="font-semibold text-gray-900">7 Princípios Bíblicos para Finanças</h3>
+                          <p className="text-sm text-gray-600">Livro de Áleff Martins sobre gestão financeira com base em princípios bíblicos</p>
+                          <div className="flex gap-4 mt-2 text-xs text-gray-500">
+                            <span>PDF</span>
+                            <span>2.5 MB</span>
+                            <span className="bg-green-100 px-2 py-1 rounded text-green-700 font-semibold">Recomendado</span>
+                          </div>
+                        </div>
+                      </div>
+                      <a
+                        href="/downloads/7_Principios_Biblicos_Financas_Eugenio_Martins_Final_V5.pdf"
+                        download
+                        className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2"
+                      >
+                        <Download className="w-4 h-4" />
+                        Download
+                      </a>
+                    </div>
+                  </CardContent>
+                </Card>
                 {downloads?.map((download: any) => (
                   <Card key={download.id} className="hover:shadow-lg transition-shadow">
                     <CardContent className="pt-6">
@@ -171,13 +200,15 @@ export default function LearningCenter() {
                             </div>
                           </div>
                         </div>
-                        <button
+                        <a
+                          href={`/downloads/${download.fileName || download.title.toLowerCase().replace(/\s+/g, '-')}.pdf`}
+                          download
                           onClick={() => handleDownload(download.id, download.title)}
                           className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2"
                         >
                           <Download className="w-4 h-4" />
                           Download
-                        </button>
+                        </a>
                       </div>
                     </CardContent>
                   </Card>
