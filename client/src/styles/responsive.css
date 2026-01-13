@@ -1,0 +1,483 @@
+/**
+ * Estilos Responsivos para Mobile
+ * Otimizado para experiência do usuário em dispositivos móveis
+ */
+
+/* Mobile First - Base Styles */
+@media (max-width: 640px) {
+  /* Typography */
+  h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  body {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Spacing */
+  .container {
+    padding: 0 12px;
+  }
+
+  .p-lg {
+    padding: 12px;
+  }
+
+  .m-lg {
+    margin: 12px;
+  }
+
+  .gap-lg {
+    gap: 12px;
+  }
+
+  /* Cards */
+  .card {
+    padding: 16px;
+    border-radius: 8px;
+  }
+
+  /* Buttons */
+  button {
+    padding: 12px 16px;
+    font-size: 14px;
+    min-height: 44px; /* Touch target minimum */
+  }
+
+  /* Inputs */
+  input,
+  textarea,
+  select {
+    padding: 12px;
+    font-size: 16px; /* Prevents zoom on iOS */
+    min-height: 44px; /* Touch target minimum */
+  }
+
+  /* Grid */
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Flex */
+  .flex-between {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Modals */
+  .modal {
+    max-width: 100%;
+    margin: 0 12px;
+    border-radius: 12px;
+  }
+
+  /* Sidebar */
+  aside {
+    display: none;
+  }
+
+  /* Bottom Navigation */
+  main {
+    padding-bottom: 80px;
+  }
+
+  /* Images */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Tables */
+  table {
+    font-size: 12px;
+  }
+
+  table th,
+  table td {
+    padding: 8px;
+  }
+
+  /* Lists */
+  ul,
+  ol {
+    padding-left: 16px;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  /* Forms */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Alerts */
+  .alert {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  /* Badges */
+  .badge {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  /* Tooltips */
+  .tooltip {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  /* Dropdowns */
+  .dropdown-menu {
+    min-width: 200px;
+  }
+
+  /* Navbar */
+  nav {
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  /* Cards Grid */
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Dashboard */
+  .dashboard {
+    padding: 12px;
+  }
+
+  .dashboard-section {
+    margin-bottom: 24px;
+  }
+
+  /* Sidebar Toggle */
+  .sidebar-toggle {
+    display: block;
+  }
+
+  /* Overflow handling */
+  .overflow-x-auto {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Touch-friendly spacing */
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Reduce animations on mobile */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Tablet - Medium Screens */
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* Typography */
+  h1 {
+    font-size: 32px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  /* Spacing */
+  .container {
+    padding: 0 24px;
+  }
+
+  /* Grid */
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Cards Grid */
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* Sidebar */
+  aside {
+    display: none;
+  }
+
+  /* Bottom Navigation */
+  main {
+    padding-bottom: 80px;
+  }
+}
+
+/* Desktop - Large Screens */
+@media (min-width: 1025px) {
+  /* Sidebar */
+  aside {
+    display: flex;
+  }
+
+  /* Bottom Navigation */
+  nav.bottom-nav {
+    display: none;
+  }
+
+  main {
+    padding-bottom: 0;
+  }
+
+  /* Grid */
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Cards Grid */
+  .cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  /* Spacing */
+  .container {
+    padding: 0 32px;
+  }
+
+  .p-lg {
+    padding: 24px;
+  }
+
+  .m-lg {
+    margin: 24px;
+  }
+
+  .gap-lg {
+    gap: 24px;
+  }
+}
+
+/* Landscape Orientation */
+@media (orientation: landscape) and (max-height: 500px) {
+  h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .container {
+    padding: 8px 12px;
+  }
+
+  button {
+    padding: 8px 12px;
+    min-height: 36px;
+  }
+
+  input,
+  textarea,
+  select {
+    padding: 8px;
+    min-height: 36px;
+  }
+
+  main {
+    padding-bottom: 60px;
+  }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Reduce border width on high DPI */
+  border {
+    border-width: 1px;
+  }
+
+  /* Improve text rendering */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Remove hover effects on touch devices */
+  button:hover {
+    transform: none;
+  }
+
+  a:hover {
+    text-decoration: none;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Increase touch targets */
+  button,
+  a,
+  input,
+  select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Add active state instead of hover */
+  button:active {
+    opacity: 0.8;
+  }
+
+  a:active {
+    opacity: 0.7;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white;
+  }
+
+  .no-print {
+    display: none;
+  }
+
+  button,
+  nav,
+  .sidebar {
+    display: none;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .card {
+    page-break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Accessibility - High Contrast */
+@media (prefers-contrast: more) {
+  body {
+    font-weight: 600;
+  }
+
+  button,
+  a {
+    text-decoration: underline;
+  }
+
+  input,
+  textarea,
+  select {
+    border-width: 2px;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #111827;
+    color: #f9fafb;
+  }
+
+  .card {
+    background-color: #1f2937;
+    border-color: #374151;
+  }
+
+  input,
+  textarea,
+  select {
+    background-color: #374151;
+    color: #f9fafb;
+    border-color: #4b5563;
+  }
+
+  button {
+    background-color: #374151;
+    color: #f9fafb;
+  }
+}
