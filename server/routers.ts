@@ -10,6 +10,7 @@ import Stripe from "stripe";
 import { plansRouter } from "./plans-router";
 import { spendingGoalsRouter } from "./spending-goals-router";
 import { investmentRouter } from "./investment-router";
+import { COOKIE_NAME } from "../shared/const";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
 
@@ -20,6 +21,13 @@ const authRouter = router({
   }),
 
   logout: protectedProcedure.mutation(({ ctx }) => {
+    ctx.res.clearCookie(COOKIE_NAME, {
+      maxAge: -1,
+      secure: true,
+      sameSite: "none",
+      httpOnly: true,
+      path: "/",
+    });
     return { success: true };
   }),
 
