@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Line, Bar, Doughnut } from "react-chartjs-2";
 import { trpc } from "../lib/trpc";
 
-export function CommercialAnalysisDashboard() {
+export default function CommercialAnalysisDashboard() {
   const { data: quotes } = trpc.quotes.getQuotes.useQuery();
   const { data: orders } = trpc.orders.getOrders.useQuery();
   const { data: commissions } = trpc.commissions.getCommissions.useQuery();

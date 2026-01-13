@@ -22,7 +22,8 @@ import { DREGerencial } from "@/components/DREGerencial";
 import { QuotesCard } from "@/components/QuotesCard";
 import { OrdersCard } from "@/components/OrdersCard";
 import { CommissionsCard } from "@/components/CommissionsCard";
-import { CommercialAnalysisDashboard } from "@/components/CommercialAnalysisDashboard";
+import CommercialAnalysisDashboard from "@/components/CommercialAnalysisDashboard";
+import AdvancedAnalyticsDashboard from "@/components/AdvancedAnalyticsDashboard";
 import { CostCentersCard } from "@/components/CostCentersCard";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
@@ -281,6 +282,11 @@ export default function Financial() {
             {/* Análise Comercial */}
             <div className="mb-8">
               <CommercialAnalysisDashboard />
+            </div>
+
+            {/* Análise Avançada - Projeções e Tendências */}
+            <div className="mb-8">
+              <AdvancedAnalyticsDashboard />
             </div>
 
             {/* Centro de Custos - Fase 7 */}

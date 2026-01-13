@@ -244,3 +244,70 @@ Criar a melhor plataforma de gestão financeira do Brasil com foco em **Pessoa J
 - [ ] Componentes renderizando no Dashboard
 - [ ] Formulários funcionando
 - [ ] Cálculos corretos
+
+
+---
+
+## **SEÇÃO DE TUTORIAIS E DOWNLOADS** 🆕 NOVA FUNCIONALIDADE
+
+### Análise de Localização:
+- [ ] Criar página dedicada "Central de Ajuda" no menu principal
+- [ ] Adicionar aba "Tutoriais" no Dashboard
+- [ ] Criar widget no sidebar para acesso rápido
+- [ ] Integrar no Help/Suporte existente
+
+### Router TRPC - Tutoriais:
+- [ ] Criar `tutorials-router.ts` com procedures
+- [ ] Procedure: `getTutorials` (listar tutoriais por categoria)
+- [ ] Procedure: `getTutorialContent` (obter conteúdo completo)
+- [ ] Procedure: `markTutorialAsWatched` (marcar como assistido)
+- [ ] Procedure: `getTutorialProgress` (progresso do usuário)
+
+### Router TRPC - Downloads:
+- [ ] Criar `downloads-router.ts` com procedures
+- [ ] Procedure: `getAvailableDownloads` (listar PDFs/recursos)
+- [ ] Procedure: `downloadFile` (gerar link de download)
+- [ ] Procedure: `trackDownload` (registrar download)
+- [ ] Procedure: `getDownloadHistory` (histórico de downloads)
+
+### Componentes React:
+- [ ] Criar `TutorialsPage.tsx` (página principal de tutoriais)
+- [ ] Criar `TutorialCard.tsx` (card individual de tutorial)
+- [ ] Criar `DownloadsSection.tsx` (seção de downloads)
+- [ ] Criar `HelpCenter.tsx` (central de ajuda integrada)
+- [ ] Criar `VideoPlayer.tsx` (player de vídeos)
+
+### Conteúdo Inicial:
+- [ ] Tutoriais em vídeo para Pessoa Física (Dashboard, Transações, Metas)
+- [ ] Tutoriais em vídeo para PME (Empresas, Clientes, DRE)
+- [ ] Guia em PDF: "Como Começar - Pessoa Física"
+- [ ] Guia em PDF: "Como Começar - PME"
+- [ ] Livro/E-book: "Gestão Financeira Inteligente"
+- [ ] Livro/E-book: "Guia Completo para PME"
+- [ ] FAQ interativo (perguntas frequentes)
+
+### Integração na Plataforma:
+- [ ] Adicionar link "Central de Ajuda" no header
+- [ ] Adicionar aba "Tutoriais" no Dashboard
+- [ ] Criar widget de "Dica do Dia" no Dashboard
+- [ ] Integrar no menu de navegação principal
+- [ ] Criar notificação para novos tutoriais
+
+### Segurança e Proteção:
+- [ ] Adicionar marca d'água com CPF parcial em PDFs (últimos 5 dígitos)
+- [ ] Implementar controle de acesso por tipo de plano
+- [ ] Registrar downloads para análise de uso
+- [ ] Criar sistema de licença para downloads
+
+### Testes:
+- [ ] tutorials-router.test.ts (8+ testes)
+- [ ] downloads-router.test.ts (8+ testes)
+- [ ] Testes de acesso e permissões
+- [ ] Testes de download e proteção
+
+### Validação:
+- [ ] Build sem erros
+- [ ] Servidor rodando normalmente
+- [ ] Componentes renderizando corretamente
+- [ ] Downloads funcionando com segurança
+- [ ] Marca d'água aplicada em PDFs
