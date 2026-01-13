@@ -28,6 +28,11 @@ import { bankStatementRouter } from "./bank-statement-router";
 import { dailyTipsRouter } from "./daily-tips-router";
 import { dailyTipsAnalyticsRouter } from "./daily-tips-analytics-router";
 import { dailyTipsI18nRouter } from "./daily-tips-i18n-router";
+import { recurringTransactionsRouter } from "./recurring-transactions-router";
+import { autoCategorizationRouter } from "./auto-categorization-router";
+import { alertsRouter } from "./alerts-router";
+import { websocketSyncRouter } from "./websocket-sync-router";
+import { backupRouter } from "./backup-router";
 import { advancedAnalyticsRouter } from "./advanced-analytics-router";
 import { exportReportsRouter } from "./export-reports-router";
 import { COOKIE_NAME } from "../shared/const";
@@ -476,6 +481,11 @@ export const appRouter = router({
   dailyTipsI18n: dailyTipsI18nRouter,
   advancedAnalytics: advancedAnalyticsRouter,
   exportReports: exportReportsRouter,
+  recurringTransactions: recurringTransactionsRouter,
+  autoCategorization: autoCategorizationRouter,
+  alerts: alertsRouter,
+  websocketSync: websocketSyncRouter,
+  backup: backupRouter,
 });
 
 export type AppRouter = typeof appRouter;
