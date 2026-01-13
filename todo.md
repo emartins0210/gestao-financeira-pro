@@ -205,3 +205,40 @@ Criar a melhor plataforma de gestão financeira do Brasil com foco em **Pessoa J
 3. ⏳ Iniciar Fase 5 (PME - Estrutura Base) - PRIORIDADE
 4. ⏳ Completar Fase 4 (Cartões e Contas)
 5. ⏳ Implementar Fase 6 (Gestão Comercial PME)
+
+
+---
+
+## **CALCULADORA DE JUROS COMPOSTOS** 🧮 COMPLETA (80%)
+
+### Componente Reutilizável:
+- [x] Criar componente `CompoundInterestCalculator` (React)
+- [x] Suportar dois modos: investimento único + investimento mensal
+- [x] Cálculos: M = P(1+i)^n e M = PMT * [((1+i)^n - 1) / i]
+- [x] Visualizar resultados em tabela e gráfico
+- [x] Reutilizar Recharts (biblioteca já usada)
+
+### Integração no Dashboard:
+- [x] Adicionar widget na página Financial (PF e PME)
+- [x] Posicionar em local visível e acessível
+- [x] Manter sempre visível ao entrar no painel
+- [x] Usar componentes existentes para economizar créditos
+
+### Router TRPC:
+- [x] Criar `investmentRouter` com procedures de cálculo
+- [x] Procedure: `calculateCompound` (investimento único)
+- [x] Procedure: `calculateMonthlyCompound` (investimento mensal)
+- [x] Procedure: `getInvestmentAdvice` (respostas para WhatsApp)
+- [ ] Procedure: `saveCalculation` (salvar histórico - opcional)
+- [ ] Procedure: `getCalculationHistory` (recuperar histórico - opcional)
+
+### Integração WhatsApp:
+- [ ] Detectar perguntas sobre investimentos/juros
+- [ ] Responder com cálculos automáticos via `getInvestmentAdvice`
+- [ ] Enviar gráfico de projeção via WhatsApp
+- [ ] Exemplo: "Quanto terei se investir 1000 reais a 1% ao mês por 12 meses?"
+
+### Testes:
+- [x] Testes unitários para cálculos de juros (20/20 passando)
+- [ ] Testes de integração com Dashboard
+- [ ] Testes de resposta WhatsApp

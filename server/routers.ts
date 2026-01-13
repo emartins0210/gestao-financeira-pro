@@ -9,6 +9,7 @@ import { storagePut } from "./storage";
 import Stripe from "stripe";
 import { plansRouter } from "./plans-router";
 import { spendingGoalsRouter } from "./spending-goals-router";
+import { investmentRouter } from "./investment-router";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
 
@@ -426,6 +427,7 @@ export const appRouter = router({
   whatsappAutomation: whatsappAutomationRouter,
   plans: plansRouter,
   spendingGoals: spendingGoalsRouter,
+  investment: investmentRouter,
 });
 
 export type AppRouter = typeof appRouter;

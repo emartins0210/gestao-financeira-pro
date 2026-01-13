@@ -9,6 +9,7 @@ import { Line, Bar, Doughnut } from "react-chartjs-2";
 import { AddTransactionDialog } from "@/components/AddTransactionDialog";
 import { UserTypeToggle } from "@/components/UserTypeToggle";
 import { SpendingLimitsCard } from "@/components/SpendingLimitsCard";
+import { CompoundInterestCalculator } from "@/components/CompoundInterestCalculator";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
 export default function Financial() {
@@ -214,6 +215,11 @@ export default function Financial() {
         {/* Spending Limits */}
         <div className="mb-8">
           <SpendingLimitsCard />
+        </div>
+
+        {/* Compound Interest Calculator */}
+        <div className="mb-8">
+          <CompoundInterestCalculator />
         </div>
 
         {/* Transactions */}
