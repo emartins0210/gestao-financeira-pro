@@ -352,3 +352,322 @@ export type BillingHistory = typeof billingHistory.$inferSelect;
 export type InsertBillingHistory = typeof billingHistory.$inferInsert;
 export type PlanFeature = typeof planFeatures.$inferSelect;
 export type InsertPlanFeature = typeof planFeatures.$inferInsert;
+
+
+/**
+ * ==========================================
+ * FASE 4: Cartões de Crédito e Contas
+ * ==========================================
+ */
+
+export const creditCards = mysqlTable("creditCards", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  cardName: varchar("cardName", { length: 100 }).notNull(),
+  cardNumber: varchar("cardNumber", { length: 255 }).notNull(), // Encrypted
+  cardBrand: varchar("cardBrand", { length: 50 }).notNull(), // Visa, Mastercard, etc
+  expiryMonth: int("expiryMonth").notNull(),
+  expiryYear: int("expiryYear").notNull(),
+  cvv: varchar("cvv", { length: 255 }), // Encrypted
+  limit: decimal("limit", { precision: 12, scale: 2 }).notNull(),
+  currentBalance: decimal("currentBalance", { precision: 12, scale: 2 }).default("0").notNull(),
+  dueDay: int("dueDay").notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const bankAccounts = mysqlTable("bankAccounts", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  accountName: varchar("accountName", { length: 100 }).notNull(),
+  bankCode: varchar("bankCode", { length: 10 }).notNull(),
+  bankName: varchar("bankName", { length: 100 }).notNull(),
+  accountNumber: varchar("accountNumber", { length: 255 }).notNull(), // Encrypted
+  accountType: mysqlEnum("accountType", ["checking", "savings", "investment"]).notNull(),
+  balance: decimal("balance", { precision: 12, scale: 2 }).default("0").notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const creditCardInvoices = mysqlTable("creditCardInvoices", {
+  id: int("id").autoincrement().primaryKey(),
+  creditCardId: int("creditCardId").notNull(),
+  month: int("month").notNull(),
+  year: int("year").notNull(),
+  totalAmount: decimal("totalAmount", { precision: 12, scale: 2 }).notNull(),
+  minimumPayment: decimal("minimumPayment", { precision: 12, scale: 2 }).notNull(),
+  dueDate: timestamp("dueDate").notNull(),
+  status: mysqlEnum("status", ["open", "partial_paid", "paid"]).default("open").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const financialCalendar = mysqlTable("financialCalendar", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  eventType: mysqlEnum("eventType", ["bill_due", "salary", "investment_return", "expense", "custom"]).notNull(),
+  title: varchar("title", { length: 200 }).notNull(),
+  description: text("description"),
+  amount: decimal("amount", { precision: 12, scale: 2 }),
+  dueDate: timestamp("dueDate").notNull(),
+  category: varchar("category", { length: 100 }),
+  isRecurring: boolean("isRecurring").default(false).notNull(),
+  recurringPattern: varchar("recurringPattern", { length: 50 }), // daily, weekly, monthly, yearly
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+/**
+ * ==========================================
+ * FASE 5: Módulo PME - Estrutura Base
+ * ==========================================
+ */
+
+export const companies = mysqlTable("companies", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  companyName: varchar("companyName", { length: 255 }).notNull(),
+  cnpj: varchar("cnpj", { length: 20 }).notNull().unique(), // Encrypted
+  legalName: varchar("legalName", { length: 255 }),
+  industry: varchar("industry", { length: 100 }),
+  foundedDate: timestamp("foundedDate"),
+  address: text("address"),
+  city: varchar("city", { length: 100 }),
+  state: varchar("state", { length: 2 }),
+  zipCode: varchar("zipCode", { length: 10 }),
+  phone: varchar("phone", { length: 20 }), // Encrypted
+  email: varchar("email", { length: 320 }),
+  website: varchar("website", { length: 255 }),
+  taxRegime: mysqlEnum("taxRegime", ["simples", "lucro_real", "lucro_presumido"]).notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const costCenters = mysqlTable("costCenters", {
+  id: int("id").autoincrement().primaryKey(),
+  companyId: int("companyId").notNull(),
+  centerName: varchar("centerName", { length: 100 }).notNull(),
+  centerCode: varchar("centerCode", { length: 50 }).notNull().unique(),
+  description: text("description"),
+  budget: decimal("budget", { precision: 12, scale: 2 }),
+  manager: varchar("manager", { length: 100 }),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const accountsPayable = mysqlTable("accountsPayable", {
+  id: int("id").autoincrement().primaryKey(),
+  companyId: int("companyId").notNull(),
+  supplierId: int("supplierId"),
+  supplierName: varchar("supplierName", { length: 255 }).notNull(),
+  invoiceNumber: varchar("invoiceNumber", { length: 50 }).notNull(),
+  invoiceDate: timestamp("invoiceDate").notNull(),
+  dueDate: timestamp("dueDate").notNull(),
+  amount: decimal("amount", { precision: 12, scale: 2 }).notNull(),
+  paidAmount: decimal("paidAmount", { precision: 12, scale: 2 }).default("0").notNull(),
+  status: mysqlEnum("status", ["pending", "partial_paid", "paid", "overdue", "cancelled"]).default("pending").notNull(),
+  costCenterId: int("costCenterId"),
+  description: text("description"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const accountsReceivable = mysqlTable("accountsReceivable", {
+  id: int("id").autoincrement().primaryKey(),
+  companyId: int("companyId").notNull(),
+  clientId: int("clientId"),
+  clientName: varchar("clientName", { length: 255 }).notNull(),
+  invoiceNumber: varchar("invoiceNumber", { length: 50 }).notNull(),
+  invoiceDate: timestamp("invoiceDate").notNull(),
+  dueDate: timestamp("dueDate").notNull(),
+  amount: decimal("amount", { precision: 12, scale: 2 }).notNull(),
+  receivedAmount: decimal("receivedAmount", { precision: 12, scale: 2 }).default("0").notNull(),
+  status: mysqlEnum("status", ["pending", "partial_paid", "paid", "overdue", "cancelled"]).default("pending").notNull(),
+  description: text("description"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const suppliers = mysqlTable("suppliers", {
+  id: int("id").autoincrement().primaryKey(),
+  companyId: int("companyId").notNull(),
+  supplierName: varchar("supplierName", { length: 255 }).notNull(),
+  cnpjCpf: varchar("cnpjCpf", { length: 20 }), // Encrypted
+  email: varchar("email", { length: 320 }),
+  phone: varchar("phone", { length: 20 }), // Encrypted
+  address: text("address"),
+  paymentTerms: varchar("paymentTerms", { length: 100 }),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const clients = mysqlTable("clients", {
+  id: int("id").autoincrement().primaryKey(),
+  companyId: int("companyId").notNull(),
+  clientName: varchar("clientName", { length: 255 }).notNull(),
+  cnpjCpf: varchar("cnpjCpf", { length: 20 }), // Encrypted
+  email: varchar("email", { length: 320 }),
+  phone: varchar("phone", { length: 20 }), // Encrypted
+  address: text("address"),
+  creditLimit: decimal("creditLimit", { precision: 12, scale: 2 }),
+  paymentTerms: varchar("paymentTerms", { length: 100 }),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+/**
+ * ==========================================
+ * FASE 6: Módulo PME - Gestão Comercial
+ * ==========================================
+ */
+
+export const quotes = mysqlTable("quotes", {
+  id: int("id").autoincrement().primaryKey(),
+  companyId: int("companyId").notNull(),
+  clientId: int("clientId").notNull(),
+  quoteNumber: varchar("quoteNumber", { length: 50 }).notNull().unique(),
+  quoteDate: timestamp("quoteDate").notNull(),
+  expiryDate: timestamp("expiryDate").notNull(),
+  totalAmount: decimal("totalAmount", { precision: 12, scale: 2 }).notNull(),
+  status: mysqlEnum("status", ["draft", "sent", "accepted", "rejected", "expired"]).default("draft").notNull(),
+  description: text("description"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const orders = mysqlTable("orders", {
+  id: int("id").autoincrement().primaryKey(),
+  companyId: int("companyId").notNull(),
+  clientId: int("clientId").notNull(),
+  orderNumber: varchar("orderNumber", { length: 50 }).notNull().unique(),
+  orderDate: timestamp("orderDate").notNull(),
+  dueDate: timestamp("dueDate").notNull(),
+  totalAmount: decimal("totalAmount", { precision: 12, scale: 2 }).notNull(),
+  status: mysqlEnum("status", ["pending", "processing", "shipped", "delivered", "cancelled"]).default("pending").notNull(),
+  description: text("description"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const salesCommissions = mysqlTable("salesCommissions", {
+  id: int("id").autoincrement().primaryKey(),
+  companyId: int("companyId").notNull(),
+  salesmanId: int("salesmanId").notNull(),
+  orderId: int("orderId").notNull(),
+  commissionPercentage: decimal("commissionPercentage", { precision: 5, scale: 2 }).notNull(),
+  commissionAmount: decimal("commissionAmount", { precision: 12, scale: 2 }).notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "paid"]).default("pending").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+/**
+ * ==========================================
+ * FASE 7: Centro de Custos e Regime Contábil
+ * ==========================================
+ */
+
+export const costCenterTransactions = mysqlTable("costCenterTransactions", {
+  id: int("id").autoincrement().primaryKey(),
+  costCenterId: int("costCenterId").notNull(),
+  transactionId: int("transactionId").notNull(),
+  amount: decimal("amount", { precision: 12, scale: 2 }).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const accountingRegimes = mysqlTable("accountingRegimes", {
+  id: int("id").autoincrement().primaryKey(),
+  companyId: int("companyId").notNull(),
+  regimeType: mysqlEnum("regimeType", ["cash", "accrual"]).notNull(),
+  effectiveDate: timestamp("effectiveDate").notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+/**
+ * ==========================================
+ * FASE 9: Multimoedas
+ * ==========================================
+ */
+
+export const currencies = mysqlTable("currencies", {
+  id: int("id").autoincrement().primaryKey(),
+  code: varchar("code", { length: 3 }).notNull().unique(), // BRL, USD, EUR, etc
+  name: varchar("name", { length: 100 }).notNull(),
+  symbol: varchar("symbol", { length: 10 }).notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const exchangeRates = mysqlTable("exchangeRates", {
+  id: int("id").autoincrement().primaryKey(),
+  fromCurrency: varchar("fromCurrency", { length: 3 }).notNull(),
+  toCurrency: varchar("toCurrency", { length: 3 }).notNull(),
+  rate: decimal("rate", { precision: 12, scale: 6 }).notNull(),
+  date: timestamp("date").notNull(),
+  source: varchar("source", { length: 100 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const multiCurrencyTransactions = mysqlTable("multiCurrencyTransactions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  originalAmount: decimal("originalAmount", { precision: 12, scale: 2 }).notNull(),
+  originalCurrency: varchar("originalCurrency", { length: 3 }).notNull(),
+  convertedAmount: decimal("convertedAmount", { precision: 12, scale: 2 }).notNull(),
+  convertedCurrency: varchar("convertedCurrency", { length: 3 }).notNull(),
+  exchangeRate: decimal("exchangeRate", { precision: 12, scale: 6 }).notNull(),
+  transactionId: int("transactionId").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+/**
+ * ==========================================
+ * Types for new tables
+ * ==========================================
+ */
+
+export type CreditCard = typeof creditCards.$inferSelect;
+export type InsertCreditCard = typeof creditCards.$inferInsert;
+export type BankAccount = typeof bankAccounts.$inferSelect;
+export type InsertBankAccount = typeof bankAccounts.$inferInsert;
+export type CreditCardInvoice = typeof creditCardInvoices.$inferSelect;
+export type InsertCreditCardInvoice = typeof creditCardInvoices.$inferInsert;
+export type FinancialCalendarEvent = typeof financialCalendar.$inferSelect;
+export type InsertFinancialCalendarEvent = typeof financialCalendar.$inferInsert;
+
+export type Company = typeof companies.$inferSelect;
+export type InsertCompany = typeof companies.$inferInsert;
+export type CostCenter = typeof costCenters.$inferSelect;
+export type InsertCostCenter = typeof costCenters.$inferInsert;
+export type AccountPayable = typeof accountsPayable.$inferSelect;
+export type InsertAccountPayable = typeof accountsPayable.$inferInsert;
+export type AccountReceivable = typeof accountsReceivable.$inferSelect;
+export type InsertAccountReceivable = typeof accountsReceivable.$inferInsert;
+export type Supplier = typeof suppliers.$inferSelect;
+export type InsertSupplier = typeof suppliers.$inferInsert;
+export type Client = typeof clients.$inferSelect;
+export type InsertClient = typeof clients.$inferInsert;
+
+export type Quote = typeof quotes.$inferSelect;
+export type InsertQuote = typeof quotes.$inferInsert;
+export type Order = typeof orders.$inferSelect;
+export type InsertOrder = typeof orders.$inferInsert;
+export type SalesCommission = typeof salesCommissions.$inferSelect;
+export type InsertSalesCommission = typeof salesCommissions.$inferInsert;
+
+export type CostCenterTransaction = typeof costCenterTransactions.$inferSelect;
+export type InsertCostCenterTransaction = typeof costCenterTransactions.$inferInsert;
+export type AccountingRegime = typeof accountingRegimes.$inferSelect;
+export type InsertAccountingRegime = typeof accountingRegimes.$inferInsert;
+
+export type Currency = typeof currencies.$inferSelect;
+export type InsertCurrency = typeof currencies.$inferInsert;
+export type ExchangeRate = typeof exchangeRates.$inferSelect;
+export type InsertExchangeRate = typeof exchangeRates.$inferInsert;
+export type MultiCurrencyTransaction = typeof multiCurrencyTransactions.$inferSelect;
+export type InsertMultiCurrencyTransaction = typeof multiCurrencyTransactions.$inferInsert;

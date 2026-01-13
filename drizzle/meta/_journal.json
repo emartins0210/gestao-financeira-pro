@@ -43,6 +43,13 @@
       "when": 1768308147338,
       "tag": "0005_previous_gambit",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1768310757149,
+      "tag": "0006_skinny_shape",
+      "breakpoints": true
     }
   ]
 }
