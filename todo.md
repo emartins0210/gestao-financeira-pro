@@ -150,3 +150,13 @@
 - [ ] Publicar no Manus Space
 - [ ] Validar acesso e funcionalidades
 - [ ] Criar documentação de uso
+
+### Autenticação Social - Concluída
+- [x] Integrar login com Google OAuth 2.0
+- [x] Integrar login com WhatsApp Business API
+- [x] Criar componentes de botões de login social
+- [x] Criar página de login profissional com cores da bandeira
+- [x] Adicionar bandeira do Brasil como elemento decorativo
+- [ ] Testar fluxo de autenticação Google
+- [ ] Testar fluxo de autenticação WhatsApp
+- [ ] Adicionar opções de desvinculção de contas sociais

@@ -263,6 +263,58 @@ export const appRouter = router({
 
   // ============ STRIPE PAYMENTS ============
   
+  socialAuth: router({
+    loginWithGoogle: publicProcedure
+      .input(z.object({
+        token: z.string(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        try {
+          const response = await fetch("https://www.googleapis.com/oauth2/v1/tokeninfo?access_token=" + input.token);
+          const tokenInfo = await response.json();
+          if (!tokenInfo.email) {
+            throw new Error("Invalid Google token");
+          }
+          await db.upsertUser({
+            openId: tokenInfo.email,
+            name: tokenInfo.name || tokenInfo.email,
+            email: tokenInfo.email,
+            loginMethod: "google",
+          });
+          const user = await db.getUserByOpenId(tokenInfo.email);
+          if (!user) throw new Error("Failed to create user");
+          const cookieOptions = getSessionCookieOptions(ctx.req);
+          ctx.res.cookie(COOKIE_NAME, user.id, cookieOptions);
+          return { success: true, user };
+        } catch (error: any) {
+          throw new Error(`Google authentication failed: ${error.message}`);
+        }
+      }),
+    loginWithWhatsApp: publicProcedure
+      .input(z.object({
+        phoneNumber: z.string(),
+        verificationCode: z.string(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        try {
+          const openId = `whatsapp_${input.phoneNumber}`;
+          await db.upsertUser({
+            openId,
+            name: input.phoneNumber,
+            email: undefined,
+            loginMethod: "whatsapp",
+          });
+          const user = await db.getUserByOpenId(openId);
+          if (!user) throw new Error("Failed to create user");
+          const cookieOptions = getSessionCookieOptions(ctx.req);
+          ctx.res.cookie(COOKIE_NAME, user.id, cookieOptions);
+          return { success: true, user };
+        } catch (error: any) {
+          throw new Error(`WhatsApp authentication failed: ${error.message}`);
+        }
+      }),
+  }),
+
   stripe: router({
     createCheckoutSession: protectedProcedure
       .input(z.object({
@@ -309,3 +361,5 @@ export const appRouter = router({
 });
 
 export type AppRouter = typeof appRouter;
+
+// Social authentication procedures

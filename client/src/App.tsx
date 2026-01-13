@@ -5,6 +5,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Login from "./pages/Login";
 import { Suspense, lazy } from "react";
 import { Loader2 } from "lucide-react";
 
@@ -26,6 +27,7 @@ function LoadingFallback() {
 function Router() {
   return (
     <Switch>
+      <Route path={"/login"} component={Login} />
       <Route path={"\\"} component={Home} />
       <Route path={"/financial"}>
         <Suspense fallback={<LoadingFallback />}>
