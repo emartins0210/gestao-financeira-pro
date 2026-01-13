@@ -169,7 +169,7 @@ Criar a melhor plataforma de gestão financeira do Brasil com foco em **Pessoa J
 | 1 | ✅ Completo | 100% | 36 tabelas, documentação |
 | 2 | ✅ Completo | 100% | Autenticação, Layout |
 | 3 | ✅ Completo | 100% | Dashboard, Metas, Calculadora |
-| 4 | ✅ Completo | 100% | Cartões, Contas, Calendário |
+| 7 | ✅ Completo | 100% | Centro de Custos, Análise |
 | 5 | ✅ Completo | 100% | PME, DRE, Webhook |
 | 6 | ⏳ Próxima | 0% | Gestão Comercial |
 | 7 | ❌ Futuro | 0% | Centro de Custos |

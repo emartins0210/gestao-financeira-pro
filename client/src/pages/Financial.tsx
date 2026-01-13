@@ -23,6 +23,7 @@ import { QuotesCard } from "@/components/QuotesCard";
 import { OrdersCard } from "@/components/OrdersCard";
 import { CommissionsCard } from "@/components/CommissionsCard";
 import { CommercialAnalysisDashboard } from "@/components/CommercialAnalysisDashboard";
+import { CostCentersCard } from "@/components/CostCentersCard";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
 export default function Financial() {
@@ -280,6 +281,11 @@ export default function Financial() {
             {/* Análise Comercial */}
             <div className="mb-8">
               <CommercialAnalysisDashboard />
+            </div>
+
+            {/* Centro de Custos - Fase 7 */}
+            <div className="mb-8">
+              <CostCentersCard />
             </div>
 
             {/* Gestão Comercial - Fase 6 */}

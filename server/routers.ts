@@ -21,6 +21,7 @@ import { accountsReceivableRouter } from "./accounts-receivable-router";
 import { quotesRouter } from "./quotes-router";
 import { ordersRouter } from "./orders-router";
 import { commissionsRouter } from "./commissions-router";
+import { costCentersRouter } from "./cost-centers-router";
 import { COOKIE_NAME } from "../shared/const";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
@@ -458,6 +459,7 @@ export const appRouter = router({
   quotes: quotesRouter,
   orders: ordersRouter,
   commissions: commissionsRouter,
+  costCenters: costCentersRouter,
 });
 
 export type AppRouter = typeof appRouter;
