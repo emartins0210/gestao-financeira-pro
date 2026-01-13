@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import { Suspense, lazy } from "react";
 import { Loader2 } from "lucide-react";
+import { Onboarding } from "./components/Onboarding";
 
 const Financial = lazy(() => import("./pages/Financial"));
 const Debts = lazy(() => import("./pages/Debts"));
@@ -38,7 +39,7 @@ function Router() {
           <Register />
         </Suspense>
       </Route>
-      <Route path={"\\"} component={Home} />
+      <Route path={"/"} component={Home} />
       <Route path={"/plans"}>
         <Suspense fallback={<LoadingFallback />}>
           <PlanSelection />
@@ -90,25 +91,18 @@ function Router() {
         </Suspense>
       </Route>
       <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-      >
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
+          <Onboarding />
           <Router />
         </TooltipProvider>
       </ThemeProvider>

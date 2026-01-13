@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Menu, X, Home, Settings, LogOut, BarChart3, Users, BookOpen } from "lucide-react";
-import { useAuth } from "@/lib/auth";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
@@ -9,7 +8,11 @@ interface MobileLayoutProps {
 
 export function MobileLayout({ children, currentPage }: MobileLayoutProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { logout } = useAuth();
+
+  const handleLogout = async () => {
+    // Logout será implementado quando integrar com auth
+    window.location.href = "/login";
+  };
 
   const menuItems = [
     { label: "Home", icon: Home, href: "/", id: "home" },
@@ -19,10 +22,7 @@ export function MobileLayout({ children, currentPage }: MobileLayoutProps) {
     { label: "Configurações", icon: Settings, href: "/settings", id: "settings" },
   ];
 
-  const handleLogout = async () => {
-    await logout();
-    setIsMenuOpen(false);
-  };
+
 
   return (
     <div className="flex flex-col h-screen bg-gray-50 md:flex-row">
