@@ -7,6 +7,7 @@ import { eq, and, gte, lte } from "drizzle-orm";
 import { invokeLLM } from "./_core/llm";
 import { storagePut } from "./storage";
 import Stripe from "stripe";
+import { plansRouter } from "./plans-router";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
 
@@ -390,6 +391,7 @@ export const appRouter = router({
   stripe: stripeRouter,
   categories: categoriesRouter,
   whatsappAutomation: whatsappAutomationRouter,
+  plans: plansRouter,
 });
 
 export type AppRouter = typeof appRouter;
