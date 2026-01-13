@@ -175,6 +175,20 @@ export default function Home() {
                   <p className="text-sm text-gray-600">Controle custos, manutenções e valor dos seus veículos</p>
                 </div>
               </Link>
+              
+              <Link href="/regional-expansion">
+                <div className="p-4 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                  <h3 className="font-semibold mb-2">🌍 Expansão Regional</h3>
+                  <p className="text-sm text-gray-600">Torne-se um Gestor Regional e lidere sua região</p>
+                </div>
+              </Link>
+              
+              <Link href="/leadership">
+                <div className="p-4 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                  <h3 className="font-semibold mb-2">👑 Painel de Liderança</h3>
+                  <p className="text-sm text-gray-600">Gerencie sua equipe e acompanhe desempenho</p>
+                </div>
+              </Link>
             </div>
           </CardContent>
         </Card>

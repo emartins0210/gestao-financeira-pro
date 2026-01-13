@@ -12,6 +12,8 @@ const Financial = lazy(() => import("./pages/Financial"));
 const Debts = lazy(() => import("./pages/Debts"));
 const Vehicles = lazy(() => import("./pages/Vehicles"));
 const Affiliates = lazy(() => import("./pages/Affiliates"));
+const RegionalExpansion = lazy(() => import("./pages/RegionalExpansion"));
+const LeadershipDashboard = lazy(() => import("./pages/LeadershipDashboard"));
 
 function LoadingFallback() {
   return (
@@ -43,6 +45,16 @@ function Router() {
       <Route path={"/affiliates"}>
         <Suspense fallback={<LoadingFallback />}>
           <Affiliates />
+        </Suspense>
+      </Route>
+      <Route path={"/regional-expansion"}>
+        <Suspense fallback={<LoadingFallback />}>
+          <RegionalExpansion />
+        </Suspense>
+      </Route>
+      <Route path={"/leadership"}>
+        <Suspense fallback={<LoadingFallback />}>
+          <LeadershipDashboard />
         </Suspense>
       </Route>
       <Route path={"/404"} component={NotFound} />

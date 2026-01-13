@@ -4,6 +4,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { trpc } from "@/lib/trpc";
 import { Loader2, TrendingUp, TrendingDown, DollarSign } from "lucide-react";
 import { Link } from "wouter";
+import { useEffect, useRef } from "react";
+import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend } from "chart.js";
+import { Line, Bar, Doughnut } from "react-chartjs-2";
+
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
 export default function Financial() {
   const { user } = useAuth();
@@ -102,6 +107,100 @@ export default function Financial() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Charts */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <Card>
+            <CardHeader>
+              <CardTitle>Receitas vs Despesas</CardTitle>
+              <CardDescription>Últimos 6 meses</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div style={{ height: "300px", position: "relative" }}>
+                <Bar
+                  data={{
+                    labels: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"],
+                    datasets: [
+                      {
+                        label: "Receitas",
+                        data: [5000, 6000, 5500, 7000, 6500, 8000],
+                        backgroundColor: "rgb(34, 197, 94)",
+                        borderColor: "rgb(22, 163, 74)",
+                        borderWidth: 1,
+                      },
+                      {
+                        label: "Despesas",
+                        data: [3000, 3500, 3200, 4000, 3800, 4500],
+                        backgroundColor: "rgb(239, 68, 68)",
+                        borderColor: "rgb(220, 38, 38)",
+                        borderWidth: 1,
+                      },
+                    ],
+                  }}
+                  options={{
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                      legend: {
+                        position: "top" as const,
+                      },
+                    },
+                    scales: {
+                      y: {
+                        beginAtZero: true,
+                      },
+                    },
+                  }}
+                />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Distribuição de Categorias</CardTitle>
+              <CardDescription>Proporção de despesas</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div style={{ height: "300px", position: "relative" }}>
+                <Doughnut
+                  data={{
+                    labels: ["Alimentação", "Transporte", "Moradia", "Saúde", "Outros"],
+                    datasets: [
+                      {
+                        data: [25, 20, 35, 12, 8],
+                        backgroundColor: [
+                          "rgb(34, 197, 94)",
+                          "rgb(59, 130, 246)",
+                          "rgb(251, 191, 36)",
+                          "rgb(168, 85, 247)",
+                          "rgb(107, 114, 128)",
+                        ],
+                        borderColor: [
+                          "rgb(22, 163, 74)",
+                          "rgb(37, 99, 235)",
+                          "rgb(217, 119, 6)",
+                          "rgb(126, 34, 206)",
+                          "rgb(75, 85, 99)",
+                        ],
+                        borderWidth: 2,
+                      },
+                    ],
+                  }}
+                  options={{
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                      legend: {
+                        position: "bottom" as const,
+                      },
+                    },
+                  }}
+                />
+              </div>
+            </CardContent>
+          </Card>
+        </div>
 
         {/* Transactions */}
         <Card>

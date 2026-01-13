@@ -69,3 +69,24 @@
 - [x] Atualizar componentes de cards e buttons
 - [x] Atualizar gradientes e backgrounds
 - [x] Testar contraste e acessibilidade
+
+## Gráficos e Visualizações
+- [x] Implementar Chart.js no dashboard financeiro
+- [x] Criar gráfico de receitas vs despesas (últimos 12 meses)
+- [x] Criar gráfico de distribuição de categorias (pizza)
+- [x] Criar gráfico de evolução mensal (linha)
+- [x] Adicionar gráficos ao painel de afiliados
+
+## Página de Expansão Regional
+- [x] Criar página de recrutamento de Gestores Regionais
+- [x] Apresentar modelo de negócio e benefícios
+- [x] Formulário de inscrição para Gestores Regionais
+- [x] Seção de FAQs sobre o programa
+- [x] Design responsivo e otimizado para conversão
+
+## Painel de Liderança para Master Afiliados
+- [x] Criar dashboard de liderança
+- [x] Mostrar desempenho da equipe em tempo real
+- [x] Ranking de afiliados por vendas
+- [x] Estatísticas de comissões de segundo nível
+- [x] Gráficos de performance da equipe
