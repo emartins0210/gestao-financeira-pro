@@ -19,6 +19,9 @@ import { SuppliersCard } from "@/components/SuppliersCard";
 import { AccountsPayableCard } from "@/components/AccountsPayableCard";
 import { AccountsReceivableCard } from "@/components/AccountsReceivableCard";
 import { DREGerencial } from "@/components/DREGerencial";
+import { QuotesCard } from "@/components/QuotesCard";
+import { OrdersCard } from "@/components/OrdersCard";
+import { CommissionsCard } from "@/components/CommissionsCard";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend);
 
 export default function Financial() {
@@ -271,6 +274,18 @@ export default function Financial() {
             {/* DRE Gerencial */}
             <div className="mb-8">
               <DREGerencial />
+            </div>
+
+            {/* Gestão Comercial - Fase 6 */}
+            <h2 className="text-2xl font-bold mt-8 mb-4">Gestão Comercial</h2>
+            <div className="grid grid-cols-1 gap-6 mb-8">
+              <QuotesCard />
+            </div>
+            <div className="grid grid-cols-1 gap-6 mb-8">
+              <OrdersCard />
+            </div>
+            <div className="grid grid-cols-1 gap-6 mb-8">
+              <CommissionsCard />
             </div>
           </>
         )}

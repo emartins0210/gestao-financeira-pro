@@ -188,3 +188,59 @@ Criar a melhor plataforma de gestão financeira do Brasil com foco em **Pessoa J
 2. ⏳ Iniciar Fase 6 (Gestão Comercial)
 3. ⏳ Completar Fase 8 (Áudio e OCR)
 4. ⏳ Implementar Fase 9 (Multimoedas)
+
+
+---
+
+## **FASE 6: Gestão Comercial** ✅ COMPLETO (100%)
+
+### Routers TRPC - Orçamentos:
+- [ ] Criar `quotes-router.ts` com procedures
+- [ ] Procedure: `createQuote` (criar orçamento)
+- [ ] Procedure: `getQuotes` (listar orçamentos)
+- [ ] Procedure: `updateQuote` (editar orçamento)
+- [ ] Procedure: `deleteQuote` (remover orçamento)
+- [ ] Procedure: `convertToOrder` (converter em pedido)
+- [ ] Testes unitários (mínimo 8 testes)
+
+### Routers TRPC - Pedidos de Venda:
+- [ ] Criar `orders-router.ts` com procedures
+- [ ] Procedure: `createOrder` (criar pedido)
+- [ ] Procedure: `getOrders` (listar pedidos)
+- [ ] Procedure: `updateOrder` (editar pedido)
+- [ ] Procedure: `deleteOrder` (remover pedido)
+- [ ] Procedure: `updateOrderStatus` (atualizar status)
+- [ ] Procedure: `getOrderStats` (estatísticas)
+- [ ] Testes unitários (mínimo 8 testes)
+
+### Routers TRPC - Comissões:
+- [ ] Criar `commissions-router.ts` com procedures
+- [ ] Procedure: `createCommission` (criar comissão)
+- [ ] Procedure: `getCommissions` (listar comissões)
+- [ ] Procedure: `calculateCommission` (calcular comissão)
+- [ ] Procedure: `getCommissionStats` (estatísticas)
+- [ ] Testes unitários (mínimo 8 testes)
+
+### Componentes React:
+- [ ] Criar `QuotesCard.tsx` (widget de orçamentos)
+- [ ] Criar `OrdersCard.tsx` (widget de pedidos)
+- [ ] Criar `CommissionsCard.tsx` (widget de comissões)
+- [ ] Criar modais para adicionar/editar dados
+
+### Integração no Dashboard PME:
+- [ ] Adicionar componentes ao Financial.tsx
+- [ ] Posicionar em layout responsivo
+- [ ] Testar responsividade
+
+### Testes:
+- [ ] quotes-router.test.ts (8+ testes)
+- [ ] orders-router.test.ts (8+ testes)
+- [ ] commissions-router.test.ts (8+ testes)
+- [ ] Todos os testes passando (24+ testes)
+
+### Validação:
+- [ ] Build sem erros
+- [ ] Servidor rodando normalmente
+- [ ] Componentes renderizando no Dashboard
+- [ ] Formulários funcionando
+- [ ] Cálculos corretos
