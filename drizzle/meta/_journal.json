@@ -15,6 +15,13 @@
       "when": 1768301670739,
       "tag": "0001_short_mockingbird",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1768303908590,
+      "tag": "0002_confused_ezekiel",
+      "breakpoints": true
     }
   ]
 }

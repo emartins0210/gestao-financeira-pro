@@ -16,6 +16,7 @@ export const users = mysqlTable("users", {
   phone: varchar("phone", { length: 20 }), // Encrypted
   bankAccount: text("bankAccount"), // Encrypted
   userType: mysqlEnum("userType", ["pf", "pme"]).default("pf").notNull(),
+  stripeCustomerId: varchar("stripeCustomerId", { length: 255 }), // Stripe customer ID for payments
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),

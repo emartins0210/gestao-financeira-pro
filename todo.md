@@ -119,8 +119,8 @@
 - [ ] Adicionar opção de download de relatórios
 
 ## Integração de Pagamento
-- [ ] Configurar Stripe no projeto
-- [ ] Implementar sistema de saques de comissões
+- [x] Configurar Stripe no projeto
+- [x] Implementar sistema de saques de comissões
 - [ ] Criar dashboard de transações financeiras
 - [ ] Implementar validação de conta bancária
 - [ ] Adicionar histórico de saques

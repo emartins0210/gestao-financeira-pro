@@ -6,6 +6,7 @@ import { Loader2, Copy, TrendingUp } from "lucide-react";
 import { Link } from "wouter";
 import { toast } from "sonner";
 import { ActivateAffiliateDialog } from "@/components/ActivateAffiliateDialog";
+import { WithdrawCommissionDialog } from "@/components/WithdrawCommissionDialog";
 
 export default function Affiliates() {
   const { user } = useAuth();
@@ -34,55 +35,64 @@ export default function Affiliates() {
         <p className="text-gray-600 mt-2">Ganhe comissões compartilhando seus links de afiliado</p>
 
         {stats ? (
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mt-8">
-            <Card>
-              <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium">Código de Afiliado</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center gap-2">
-                  <code className="font-mono font-bold text-lg">{stats.affiliateCode}</code>
-                  <Button 
-                    variant="ghost" 
-                    size="sm"
-                    onClick={() => copyToClipboard(stats.affiliateCode)}
-                  >
-                    <Copy className="w-4 h-4" />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mt-8">
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-sm font-medium">Código de Afiliado</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-center gap-2">
+                    <code className="font-mono font-bold text-lg">{stats.affiliateCode}</code>
+                    <Button 
+                      variant="ghost" 
+                      size="sm"
+                      onClick={() => copyToClipboard(stats.affiliateCode)}
+                    >
+                      <Copy className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
 
-            <Card>
-              <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium">Taxa de Comissão</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-3xl font-bold text-green-700">{stats.commissionRate}%</p>
-                <p className="text-xs text-gray-600 mt-1">Por venda</p>
-              </CardContent>
-            </Card>
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-sm font-medium">Taxa de Comissão</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-3xl font-bold text-green-700">{stats.commissionRate}%</p>
+                  <p className="text-xs text-gray-600 mt-1">Por venda</p>
+                </CardContent>
+              </Card>
 
-            <Card>
-              <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium">Total de Cliques</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-3xl font-bold">{stats.totalClicks}</p>
-                <p className="text-xs text-gray-600 mt-1">Últimos 90 dias</p>
-              </CardContent>
-            </Card>
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-sm font-medium">Total de Cliques</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-3xl font-bold">{stats.totalClicks}</p>
+                  <p className="text-xs text-gray-600 mt-1">Últimos 90 dias</p>
+                </CardContent>
+              </Card>
 
-            <Card>
-              <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium">Comissões Ganhas</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-3xl font-bold text-green-700">R$ {(stats.totalCommission || 0).toFixed(2)}</p>
-                <p className="text-xs text-gray-600 mt-1">Total acumulado</p>
-              </CardContent>
-            </Card>
-          </div>
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-sm font-medium">Comissões Ganhas</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-3xl font-bold text-green-700">R$ {(stats.totalCommission || 0).toFixed(2)}</p>
+                  <p className="text-xs text-gray-600 mt-1">Total acumulado</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="mt-8">
+              <WithdrawCommissionDialog 
+                totalCommission={stats.totalCommission || 0}
+                affiliateCode={stats.affiliateCode}
+              />
+            </div>
+          </>
         ) : (
           <Card className="mt-8">
             <CardHeader>

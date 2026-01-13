@@ -260,6 +260,52 @@ export const appRouter = router({
         return result;
       }),
   }),
+
+  // ============ STRIPE PAYMENTS ============
+  
+  stripe: router({
+    createCheckoutSession: protectedProcedure
+      .input(z.object({
+        amount: z.number().positive(),
+        affiliateCode: z.string(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const Stripe = require("stripe").default;
+        const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
+        const session = await stripe.checkout.sessions.create({
+          payment_method_types: ["card"],
+          line_items: [
+            {
+              price_data: {
+                currency: "brl",
+                product_data: {
+                  name: "Saque de Comissão",
+                  description: `Saque de comissão - Código: ${input.affiliateCode}`,
+                },
+                unit_amount: Math.round(input.amount * 100),
+              },
+              quantity: 1,
+            },
+          ],
+          mode: "payment",
+          customer_email: ctx.user.email,
+          client_reference_id: ctx.user.id.toString(),
+          metadata: {
+            user_id: ctx.user.id.toString(),
+            customer_email: ctx.user.email,
+            customer_name: ctx.user.name,
+            affiliate_code: input.affiliateCode,
+            payout_type: "commission",
+          },
+          success_url: `${process.env.FRONTEND_URL || "http://localhost:5173"}/affiliates?payment=success`,
+          cancel_url: `${process.env.FRONTEND_URL || "http://localhost:5173"}/affiliates?payment=cancelled`,
+          allow_promotion_codes: true,
+        });
+
+        return { checkoutUrl: session.url };
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;
