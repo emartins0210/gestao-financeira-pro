@@ -7,6 +7,7 @@ import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import axios from "axios";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -35,6 +36,79 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+  
+  // WhatsApp Webhook
+  app.get("/api/whatsapp/webhook", (req, res) => {
+    const verifyToken = process.env.WHATSAPP_VERIFY_TOKEN || "gestor_financeiro_pro_123";
+    const mode = req.query["hub.mode"];
+    const token = req.query["hub.verify_token"];
+    const challenge = req.query["hub.challenge"];
+    
+    if (mode && token) {
+      if (mode === "subscribe" && token === verifyToken) {
+        console.log("[WhatsApp] Webhook verified successfully");
+        res.status(200).send(challenge);
+      } else {
+        console.log("[WhatsApp] Webhook verification failed");
+        res.sendStatus(403);
+      }
+    } else {
+      res.sendStatus(400);
+    }
+  });
+  
+  app.post("/api/whatsapp/webhook", express.json(), async (req, res) => {
+    try {
+      const body = req.body;
+      
+      // Verificar se é um evento de mensagem
+      if (body.entry && body.entry[0].changes && body.entry[0].changes[0].value.messages) {
+        const message = body.entry[0].changes[0].value.messages[0];
+        const from = message.from;
+        const text = message.text?.body || "";
+        
+        console.log(`[WhatsApp] Message from ${from}: ${text}`);
+        
+        // Gerar resposta com OpenAI
+        try {
+          const openaiResponse = await axios.post(
+            "https://api.openai.com/v1/chat/completions",
+            {
+              model: "gpt-4o-mini",
+              messages: [
+                {
+                  role: "system",
+                  content: "Você é um assistente de gestão financeira inteligente. Responda em português de forma concisa e útil. Forneça dicas financeiras, análises e recomendações personalizadas."
+                },
+                {
+                  role: "user",
+                  content: text
+                }
+              ],
+              max_tokens: 500,
+              temperature: 0.7
+            },
+            {
+              headers: {
+                "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
+                "Content-Type": "application/json"
+              }
+            }
+          );
+          
+          const aiResponse = openaiResponse.data.choices[0].message.content;
+          console.log(`[WhatsApp] AI Response for ${from}: ${aiResponse}`);
+        } catch (aiError) {
+          console.error("[WhatsApp] OpenAI Error:", aiError);
+        }
+      }
+      
+      res.status(200).send("EVENT_RECEIVED");
+    } catch (error) {
+      console.error("[WhatsApp] Error processing webhook:", error);
+      res.status(200).send("EVENT_RECEIVED");
+    }
+  });
   // tRPC API
   app.use(
     "/api/trpc",
