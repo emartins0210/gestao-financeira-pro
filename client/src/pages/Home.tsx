@@ -32,7 +32,7 @@ export default function Home() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen" style={{ backgroundColor: "#f8f8f8" }}>
+      <div className="min-h-screen" style={{ background: "linear-gradient(135deg, #22c55e 0%, #0ea5e9 100%)" }}>
         {/* Header com Bandeira do Brasil */}
         <div className="h-3 bg-gradient-to-r" style={{ backgroundImage: "linear-gradient(to right, #009c3b, #ffde00, #002776)" }}></div>
         
@@ -136,7 +136,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f8f8f8" }}>
+    <div className="min-h-screen" style={{ background: "linear-gradient(135deg, #22c55e 0%, #0ea5e9 100%)" }}>
       {/* Header com Bandeira do Brasil */}
       <div className="h-3 bg-gradient-to-r" style={{ backgroundImage: "linear-gradient(to right, #009c3b, #ffde00, #002776)" }}></div>
 
