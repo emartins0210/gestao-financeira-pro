@@ -1,250 +1,294 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { BarChart3, PieChart, TrendingUp, Users } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Loader2, TrendingUp, Users, DollarSign, Zap, ArrowRight, BarChart3, BookOpen } from "lucide-react";
 import { getLoginUrl } from "@/const";
-import { useState, useEffect } from "react";
-import { Line, Bar, Pie } from "react-chartjs-2";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  ArcElement,
-  Title,
-  Tooltip,
-  Legend,
-  Filler,
-} from "chart.js";
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  BarElement,
-  ArcElement,
-  Title,
-  Tooltip,
-  Legend,
-  Filler
-);
+import { Link } from "wouter";
 
 export default function Home() {
-  const { user, loading, error, isAuthenticated, logout } = useAuth();
-  const [metrics, setMetrics] = useState<any>(null);
-
-  // Dados simulados para demonstração
-  const revenueData = {
-    labels: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"],
-    datasets: [
-      {
-        label: "Receita",
-        data: [5000, 5500, 6000, 5800, 6200, 6500, 6800, 7000, 6900, 7200, 7500, 8000],
-        borderColor: "#16a34a",
-        backgroundColor: "rgba(22, 163, 74, 0.1)",
-        fill: true,
-        tension: 0.4,
-      },
-      {
-        label: "Despesa",
-        data: [3000, 3200, 3500, 3300, 3600, 3400, 3700, 3800, 3600, 3900, 4000, 4200],
-        borderColor: "#dc2626",
-        backgroundColor: "rgba(220, 38, 38, 0.1)",
-        fill: true,
-        tension: 0.4,
-      },
-    ],
-  };
-
-  const categoryData = {
-    labels: ["Alimentação", "Transporte", "Saúde", "Educação", "Lazer", "Outros"],
-    datasets: [
-      {
-        data: [1200, 800, 600, 500, 400, 300],
-        backgroundColor: [
-          "#16a34a",
-          "#2563eb",
-          "#dc2626",
-          "#f59e0b",
-          "#8b5cf6",
-          "#6b7280",
-        ],
-      },
-    ],
-  };
+  const { user, loading, isAuthenticated } = useAuth();
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-          <p className="mt-4 text-gray-600">Carregando...</p>
-        </div>
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 to-blue-50">
+        <Loader2 className="animate-spin w-8 h-8 text-green-600" />
       </div>
     );
   }
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-white rounded-lg shadow-xl p-8">
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
-              <BarChart3 className="w-8 h-8 text-blue-600" />
+      <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
+        {/* Header com Bandeira */}
+        <div className="bg-gradient-to-r from-green-600 via-yellow-400 to-blue-600 h-1"></div>
+        
+        <div className="container mx-auto px-4 py-20">
+          <div className="max-w-3xl mx-auto">
+            {/* Hero Section */}
+            <div className="text-center mb-16">
+              <div className="flex items-center justify-center mb-6">
+                <span className="text-5xl mr-3">🇧🇷</span>
+                <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-green-600 via-yellow-500 to-blue-600 bg-clip-text text-transparent">
+                  Gestor Financeiro Pro
+                </h1>
+              </div>
+              <p className="text-xl md:text-2xl text-gray-700 mb-8 font-medium">
+                Gerencie suas finanças pessoais, empresariais e ganhe com nosso sistema de afiliados
+              </p>
+              <p className="text-gray-600 mb-12 max-w-2xl mx-auto">
+                A plataforma completa para transformar sua vida financeira com dashboards em tempo real, análises avançadas e oportunidades de renda extra.
+              </p>
             </div>
-            <h1 className="text-3xl font-bold text-gray-900">Gestor Financeiro Pro</h1>
-            <p className="text-gray-600 mt-2">Gerencie suas finanças com inteligência</p>
-          </div>
 
-          <div className="space-y-4 mb-6">
-            <div className="flex items-center text-gray-700">
-              <TrendingUp className="w-5 h-5 mr-3 text-green-600" />
-              <span>Análise de receitas e despesas</span>
+            {/* Features Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+              {/* Feature 1 */}
+              <div className="group bg-white border-2 border-green-200 rounded-xl p-8 hover:border-green-500 hover:shadow-lg transition-all duration-300">
+                <div className="w-14 h-14 bg-gradient-to-br from-green-100 to-green-200 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <DollarSign className="w-8 h-8 text-green-600" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">Gestão Financeira</h3>
+                <p className="text-gray-600">Controle completo de receitas, despesas, dívidas e patrimônio com categorização automática</p>
+              </div>
+
+              {/* Feature 2 */}
+              <div className="group bg-white border-2 border-blue-200 rounded-xl p-8 hover:border-blue-500 hover:shadow-lg transition-all duration-300">
+                <div className="w-14 h-14 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <TrendingUp className="w-8 h-8 text-blue-600" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">Dashboards em Tempo Real</h3>
+                <p className="text-gray-600">Visualize sua saúde financeira com gráficos dinâmicos e projeções de 12 meses</p>
+              </div>
+
+              {/* Feature 3 */}
+              <div className="group bg-white border-2 border-yellow-200 rounded-xl p-8 hover:border-yellow-500 hover:shadow-lg transition-all duration-300">
+                <div className="w-14 h-14 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Users className="w-8 h-8 text-yellow-600" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">Sistema de Afiliados</h3>
+                <p className="text-gray-600">Ganhe comissões variáveis de 0-100% compartilhando sua rede de contatos</p>
+              </div>
+
+              {/* Feature 4 */}
+              <div className="group bg-white border-2 border-green-200 rounded-xl p-8 hover:border-green-500 hover:shadow-lg transition-all duration-300">
+                <div className="w-14 h-14 bg-gradient-to-br from-green-100 to-green-200 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Zap className="w-8 h-8 text-green-600" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">Master Afiliados</h3>
+                <p className="text-gray-600">Lidere uma equipe e ganhe comissões de segundo nível com bônus especiais</p>
+              </div>
             </div>
-            <div className="flex items-center text-gray-700">
-              <PieChart className="w-5 h-5 mr-3 text-blue-600" />
-              <span>Gráficos e relatórios avançados</span>
+
+            {/* CTA Button */}
+            <div className="text-center mb-16">
+              <a href={getLoginUrl()}>
+                <Button size="lg" className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-semibold px-8 py-6 text-lg rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 mx-auto">
+                  Entrar Agora
+                  <ArrowRight className="w-5 h-5" />
+                </Button>
+              </a>
             </div>
-            <div className="flex items-center text-gray-700">
-              <Users className="w-5 h-5 mr-3 text-purple-600" />
-              <span>Gestão de múltiplos usuários</span>
+
+            {/* Stats Section */}
+            <div className="grid grid-cols-3 gap-4 mb-12">
+              <div className="bg-white rounded-lg p-6 border border-gray-200 text-center">
+                <p className="text-3xl font-bold text-green-600">100%</p>
+                <p className="text-sm text-gray-600 mt-2">Seguro e Criptografado</p>
+              </div>
+              <div className="bg-white rounded-lg p-6 border border-gray-200 text-center">
+                <p className="text-3xl font-bold text-blue-600">24/7</p>
+                <p className="text-sm text-gray-600 mt-2">Disponível Sempre</p>
+              </div>
+              <div className="bg-white rounded-lg p-6 border border-gray-200 text-center">
+                <p className="text-3xl font-bold text-yellow-600">∞</p>
+                <p className="text-sm text-gray-600 mt-2">Ganhos Ilimitados</p>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="text-center text-gray-600 text-sm">
+              <p>Comece sua jornada financeira hoje mesmo</p>
+              <p className="mt-2">Desenvolvido com ❤️ para o Brasil</p>
             </div>
           </div>
-
-          <a href={getLoginUrl()}>
-            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-semibold">
-              Fazer Login
-            </Button>
-          </a>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">Gestor Financeiro Pro</h1>
-            <p className="text-gray-600">Bem-vindo, {user?.name || "Usuário"}!</p>
-          </div>
-          <Button onClick={logout} variant="outline">
-            Sair
-          </Button>
-        </div>
-      </header>
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
+      {/* Header com Bandeira */}
+      <div className="bg-gradient-to-r from-green-600 via-yellow-400 to-blue-600 h-1"></div>
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Métricas */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm">Receita Total</p>
-                <p className="text-2xl font-bold text-green-600">R$ 75.000</p>
-              </div>
-              <TrendingUp className="w-8 h-8 text-green-600" />
-            </div>
+      <div className="container mx-auto px-4 py-12">
+        {/* Welcome Section */}
+        <div className="mb-12">
+          <div className="flex items-center gap-3 mb-2">
+            <span className="text-4xl">👋</span>
+            <h1 className="text-4xl font-bold text-gray-900">Bem-vindo, {user?.name}!</h1>
           </div>
-
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm">Despesa Total</p>
-                <p className="text-2xl font-bold text-red-600">R$ 42.000</p>
-              </div>
-              <BarChart3 className="w-8 h-8 text-red-600" />
-            </div>
-          </div>
-
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm">Saldo</p>
-                <p className="text-2xl font-bold text-blue-600">R$ 33.000</p>
-              </div>
-              <PieChart className="w-8 h-8 text-blue-600" />
-            </div>
-          </div>
-
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm">Transações</p>
-                <p className="text-2xl font-bold text-purple-600">248</p>
-              </div>
-              <Users className="w-8 h-8 text-purple-600" />
-            </div>
-          </div>
+          <p className="text-gray-600 mt-2 text-lg">Gerencie suas finanças e maximize seus ganhos</p>
         </div>
 
-        {/* Gráficos */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Gráfico de Receita vs Despesa */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-4">Receita vs Despesa (12 meses)</h2>
-            <div style={{ height: "300px" }}>
-              <Line
-                data={revenueData}
-                options={{
-                  responsive: true,
-                  maintainAspectRatio: false,
-                  plugins: {
-                    legend: {
-                      position: "top" as const,
-                    },
-                  },
-                  scales: {
-                    y: {
-                      beginAtZero: true,
-                    },
-                  },
-                }}
-              />
-            </div>
-          </div>
+        {/* Quick Access Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          {/* Dashboard Card */}
+          <Link href="/financial">
+            <Card className="group cursor-pointer border-2 border-green-200 hover:border-green-500 hover:shadow-lg transition-all duration-300 h-full">
+              <CardHeader className="pb-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-green-100 to-green-200 rounded-lg flex items-center justify-center mb-2">
+                  <BarChart3 className="w-6 h-6 text-green-600" />
+                </div>
+                <CardTitle className="text-base text-gray-900">Dashboard Financeiro</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-xs text-gray-600 mb-4">Controle suas finanças pessoais ou empresariais</p>
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  className="border-green-200 text-green-600 hover:bg-green-50 w-full"
+                >
+                  Acessar
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
 
-          {/* Gráfico de Distribuição por Categoria */}
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-4">Distribuição por Categoria</h2>
-            <div style={{ height: "300px" }}>
-              <Pie
-                data={categoryData}
-                options={{
-                  responsive: true,
-                  maintainAspectRatio: false,
-                  plugins: {
-                    legend: {
-                      position: "right" as const,
-                    },
-                  },
-                }}
-              />
-            </div>
-          </div>
+          {/* Debts Card */}
+          <Link href="/debts">
+            <Card className="group cursor-pointer border-2 border-blue-200 hover:border-blue-500 hover:shadow-lg transition-all duration-300 h-full">
+              <CardHeader className="pb-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center mb-2">
+                  <DollarSign className="w-6 h-6 text-blue-600" />
+                </div>
+                <CardTitle className="text-base text-gray-900">Gestão de Dívidas</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-xs text-gray-600 mb-4">Rastreie e organize suas dívidas</p>
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  className="border-blue-200 text-blue-600 hover:bg-blue-50 w-full"
+                >
+                  Acessar
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
+
+          {/* Vehicles Card */}
+          <Link href="/vehicles">
+            <Card className="group cursor-pointer border-2 border-yellow-200 hover:border-yellow-500 hover:shadow-lg transition-all duration-300 h-full">
+              <CardHeader className="pb-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-lg flex items-center justify-center mb-2">
+                  <Zap className="w-6 h-6 text-yellow-600" />
+                </div>
+                <CardTitle className="text-base text-gray-900">Gestão de Veículos</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-xs text-gray-600 mb-4">Controle custos e manutenções</p>
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  className="border-yellow-200 text-yellow-600 hover:bg-yellow-50 w-full"
+                >
+                  Acessar
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
+
+          {/* Affiliates Card */}
+          <Link href="/affiliates">
+            <Card className="group cursor-pointer border-2 border-green-200 hover:border-green-500 hover:shadow-lg transition-all duration-300 h-full">
+              <CardHeader className="pb-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-green-100 to-green-200 rounded-lg flex items-center justify-center mb-2">
+                  <Users className="w-6 h-6 text-green-600" />
+                </div>
+                <CardTitle className="text-base text-gray-900">Portal de Afiliados</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-xs text-gray-600 mb-4">Ganhe comissões com afiliação</p>
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  className="border-green-200 text-green-600 hover:bg-green-50 w-full"
+                >
+                  Acessar
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
         </div>
 
-        {/* Ações Rápidas */}
-        <div className="mt-8 bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">Ações Rápidas</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg">
-              + Adicionar Transação
-            </Button>
-            <Button className="bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg">
-              📊 Gerar Relatório
-            </Button>
-            <Button className="bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-lg">
-              ⚙️ Configurações
-            </Button>
-          </div>
-        </div>
-      </main>
+        {/* Getting Started Section */}
+        <Card className="border-2 border-gray-200">
+          <CardHeader>
+            <CardTitle className="text-2xl">🚀 Começar</CardTitle>
+            <CardDescription>Escolha por onde começar a usar o Gestor Financeiro Pro</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Link href="/financial">
+                <div className="p-6 border-2 border-green-200 rounded-lg hover:bg-green-50 hover:border-green-500 cursor-pointer transition-all duration-300">
+                  <h3 className="font-bold text-lg text-gray-900 mb-2">📊 Dashboard Financeiro</h3>
+                  <p className="text-sm text-gray-600">Visualize sua saúde financeira em tempo real com gráficos e métricas</p>
+                </div>
+              </Link>
+
+              <Link href="/affiliates">
+                <div className="p-6 border-2 border-yellow-200 rounded-lg hover:bg-yellow-50 hover:border-yellow-500 cursor-pointer transition-all duration-300">
+                  <h3 className="font-bold text-lg text-gray-900 mb-2">💰 Sistema de Afiliados</h3>
+                  <p className="text-sm text-gray-600">Comece a ganhar comissões compartilhando seu código de afiliado</p>
+                </div>
+              </Link>
+
+              <Link href="/debts">
+                <div className="p-6 border-2 border-blue-200 rounded-lg hover:bg-blue-50 hover:border-blue-500 cursor-pointer transition-all duration-300">
+                  <h3 className="font-bold text-lg text-gray-900 mb-2">📋 Gestão de Dívidas</h3>
+                  <p className="text-sm text-gray-600">Organize e acompanhe o pagamento de suas dívidas</p>
+                </div>
+              </Link>
+
+              <Link href="/vehicles">
+                <div className="p-6 border-2 border-green-200 rounded-lg hover:bg-green-50 hover:border-green-500 cursor-pointer transition-all duration-300">
+                  <h3 className="font-bold text-lg text-gray-900 mb-2">🚗 Gestão de Veículos</h3>
+                  <p className="text-sm text-gray-600">Controle custos, manutenções e valor dos seus veículos</p>
+                </div>
+              </Link>
+
+              <Link href="/regional-expansion">
+                <div className="p-6 border-2 border-yellow-200 rounded-lg hover:bg-yellow-50 hover:border-yellow-500 cursor-pointer transition-all duration-300">
+                  <h3 className="font-bold text-lg text-gray-900 mb-2">🌍 Expansão Regional</h3>
+                  <p className="text-sm text-gray-600">Torne-se um Gestor Regional e lidere sua região</p>
+                </div>
+              </Link>
+
+              <Link href="/leadership">
+                <div className="p-6 border-2 border-blue-200 rounded-lg hover:bg-blue-50 hover:border-blue-500 cursor-pointer transition-all duration-300">
+                  <h3 className="font-bold text-lg text-gray-900 mb-2">👑 Painel de Liderança</h3>
+                  <p className="text-sm text-gray-600">Gerencie sua equipe e acompanhe desempenho</p>
+                </div>
+              </Link>
+
+              <Link href="/learning-center">
+                <div className="p-6 border-2 border-green-200 rounded-lg hover:bg-green-50 hover:border-green-500 cursor-pointer transition-all duration-300">
+                  <h3 className="font-bold text-lg text-gray-900 mb-2">📚 Central de Aprendizado</h3>
+                  <p className="text-sm text-gray-600">Acesse tutoriais, guias e dicas para maximizar seus ganhos</p>
+                </div>
+              </Link>
+
+              <Link href="/help">
+                <div className="p-6 border-2 border-blue-200 rounded-lg hover:bg-blue-50 hover:border-blue-500 cursor-pointer transition-all duration-300">
+                  <h3 className="font-bold text-lg text-gray-900 mb-2">❓ Ajuda e Suporte</h3>
+                  <p className="text-sm text-gray-600">Encontre respostas para suas dúvidas e problemas</p>
+                </div>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
