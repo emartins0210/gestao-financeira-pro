@@ -21,14 +21,13 @@ import { accountsReceivableRouter } from "./accounts-receivable-router";
 import { quotesRouter } from "./quotes-router";
 import { ordersRouter } from "./orders-router";
 import { commissionsRouter } from "./commissions-router";
-import { costCentersRouter } from "./cost-centers-router";
-import { whatsappAudioRouter } from "./whatsapp-audio-router";
+
 import { notificationsRouter } from "./notifications-router";
-import { bankStatementRouter } from "./bank-statement-router";
+
 import { dailyTipsRouter } from "./daily-tips-router";
 import { dailyTipsAnalyticsRouter } from "./daily-tips-analytics-router";
 import { dailyTipsI18nRouter } from "./daily-tips-i18n-router";
-import { advancedAnalyticsRouter } from "./advanced-analytics-router";
+
 import { exportReportsRouter } from "./export-reports-router";
 import { adminRouter } from "./routers/adminRouter";
 import { metricsRouter } from "./routers/metricsRouter";
@@ -133,7 +132,7 @@ const financialRouter = router({
         userId: ctx.user.id,
         type: input.type,
         description: input.description,
-        amount: input.amount.toString(),
+        amount: input.amount,
         category: input.category,
         date: input.date,
       });
@@ -456,7 +455,6 @@ export const appRouter = router({
   stripe: stripeRouter,
   categories: categoriesRouter,
   whatsappAutomation: whatsappAutomationRouter,
-  whatsappAudio: whatsappAudioRouter,
   plans: plansRouter,
   spendingGoals: spendingGoalsRouter,
   investment: investmentRouter,
@@ -471,13 +469,10 @@ export const appRouter = router({
   quotes: quotesRouter,
   orders: ordersRouter,
   commissions: commissionsRouter,
-  costCenters: costCentersRouter,
   notifications: notificationsRouter,
-  bankStatements: bankStatementRouter,
   dailyTips: dailyTipsRouter,
   dailyTipsAnalytics: dailyTipsAnalyticsRouter,
   dailyTipsI18n: dailyTipsI18nRouter,
-  advancedAnalytics: advancedAnalyticsRouter,
   exportReports: exportReportsRouter,
   admin: adminRouter,
   metrics: metricsRouter,

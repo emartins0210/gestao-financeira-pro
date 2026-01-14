@@ -50,6 +50,22 @@ async function startServer() {
     serveStatic(app);
   }
 
+
+  // WhatsApp Webhook
+  app.get("/api/whatsapp/webhook", (req, res) => {
+    const mode = req.query["hub.mode"];
+    const token = req.query["hub.verify_token"];
+    const challenge = req.query["hub.challenge"];
+    if (mode === "subscribe" && token === process.env.WHATSAPP_VERIFY_TOKEN) {
+      res.status(200).send(challenge);
+    } else {
+      res.status(403).send("Forbidden");
+    }
+  });
+  app.post("/api/whatsapp/webhook", (req, res) => {
+    res.status(200).json({ success: true });
+  });
+
   const preferredPort = parseInt(process.env.PORT || "3000");
   const port = await findAvailablePort(preferredPort);
 

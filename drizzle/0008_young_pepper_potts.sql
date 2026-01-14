@@ -1,0 +1,1 @@
+ALTER TABLE `transactions` MODIFY COLUMN `type` enum('income','expense','transfer') NOT NULL DEFAULT 'income';

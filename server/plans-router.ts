@@ -176,7 +176,7 @@ export const plansRouter = router({
                 name: plan[0].name,
                 description: plan[0].description || "",
               },
-              unit_amount: Math.round(parseFloat(plan[0].monthlyPrice.toString()) * 100),
+              unit_amount: Math.round(Number(plan[0].monthlyPrice) * 100),
               recurring: {
                 interval: "month",
               },
