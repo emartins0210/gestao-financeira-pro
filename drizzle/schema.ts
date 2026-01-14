@@ -93,7 +93,7 @@ export type InsertVehicle = typeof vehicles.$inferInsert;
 export const vehicleMaintenance = mysqlTable("vehicleMaintenance", {
   id: int("id").autoincrement().primaryKey(),
   vehicleId: int("vehicleId").notNull(),
-  type: varchar("type", { length: 100 }).notNull(),
+  type: mysqlEnum("type", ["maintenance", "repair", "inspection", "cleaning", "other"]).notNull(),
   description: text("description"),
   cost: decimal("cost", { precision: 12, scale: 2 }).notNull(),
   date: timestamp("date").notNull(),
