@@ -1,9 +1,0 @@
-{
-  "query": "ALTER TABLE `transactions` MODIFY COLUMN `type` enum('income','expense','transfer') NOT NULL DEFAULT 'income';",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user MJke41iELduGXRF.139bcb6870ee --database EKLM8R3sx2CBmQvBUWqo8g --execute ALTER TABLE `transactions` MODIFY COLUMN `type` enum('income','expense','transfer') NOT NULL DEFAULT 'income';",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 521
-}
