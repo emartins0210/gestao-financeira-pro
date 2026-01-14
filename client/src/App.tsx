@@ -8,7 +8,7 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import { Suspense, lazy } from "react";
 import { Loader2 } from "lucide-react";
-import { Onboarding } from "./components/Onboarding";
+// import { Onboarding } from "./components/Onboarding";
 
 const Financial = lazy(() => import("./pages/Financial"));
 const Debts = lazy(() => import("./pages/Debts"));
@@ -114,7 +114,7 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
-          <Onboarding />
+          {/* <Onboarding /> */}
           <Router />
         </TooltipProvider>
       </ThemeProvider>

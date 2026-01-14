@@ -43,49 +43,49 @@
 
 :root {
   /* Cores da Bandeira do Brasil */
-  /* Verde (#009B3A) - Cor primária predominante */
-  --primary: oklch(0.45 0.18 142.5);
-  --primary-foreground: oklch(0.98 0.001 0);
+  /* Verde (#009c3b) - Cor primária predominante */
+  --primary: #009c3b;
+  --primary-foreground: #ffffff;
   
   /* Azul (#002776) - Cor secundária */
-  --secondary: oklch(0.25 0.15 264);
-  --secondary-foreground: oklch(0.98 0.001 0);
+  --secondary: #002776;
+  --secondary-foreground: #ffffff;
   
-  /* Amarelo (#FFCC00) - Cor de destaque/accent */
-  --accent: oklch(0.85 0.20 90);
-  --accent-foreground: oklch(0.20 0.05 0);
+  /* Amarelo (#ffde00) - Cor de destaque/accent */
+  --accent: #ffde00;
+  --accent-foreground: #000000;
   
   /* Sidebar com verde */
-  --sidebar-primary: oklch(0.45 0.18 142.5);
-  --sidebar-primary-foreground: oklch(0.98 0.001 0);
-  --sidebar: oklch(0.98 0.001 0);
-  --sidebar-foreground: oklch(0.20 0.05 0);
-  --sidebar-accent: oklch(0.85 0.20 90);
-  --sidebar-accent-foreground: oklch(0.20 0.05 0);
-  --sidebar-border: oklch(0.45 0.18 142.5);
-  --sidebar-ring: oklch(0.85 0.20 90);
+  --sidebar-primary: #009c3b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #000000;
+  --sidebar-accent: #ffde00;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #009c3b;
+  --sidebar-ring: #ffde00;
   
   /* Gráficos com cores da bandeira */
-  --chart-1: oklch(0.45 0.18 142.5);
-  --chart-2: oklch(0.25 0.15 264);
-  --chart-3: oklch(0.85 0.20 90);
-  --chart-4: oklch(0.55 0.18 142.5);
-  --chart-5: oklch(0.35 0.15 142.5);
+  --chart-1: #009c3b;
+  --chart-2: #002776;
+  --chart-3: #ffde00;
+  --chart-4: #00d084;
+  --chart-5: #006b2a;
   
   --radius: 0.65rem;
-  --background: oklch(0.98 0.001 0);
-  --foreground: oklch(0.20 0.05 0);
-  --card: oklch(0.99 0.001 0);
-  --card-foreground: oklch(0.20 0.05 0);
-  --popover: oklch(0.99 0.001 0);
-  --popover-foreground: oklch(0.20 0.05 0);
-  --muted: oklch(0.90 0.01 0);
-  --muted-foreground: oklch(0.50 0.05 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.45 0.18 142.5);
-  --input: oklch(0.95 0.01 0);
-  --ring: oklch(0.45 0.18 142.5);
+  --background: #f8f8f8;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --muted: #e8e8e8;
+  --muted-foreground: #666666;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e0e0e0;
+  --input: #f5f5f5;
+  --ring: #009c3b;
 }
 
 @layer base {
